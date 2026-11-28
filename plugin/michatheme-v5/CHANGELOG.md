@@ -1,5 +1,9 @@
 # Änderungen am Plugin MichaThemeV5 (WooCommerce)
 
+## 2.3.0
+
+- Gemeinsamer MGD-Baukasten 1.18.
+
 ## 2.2.0
 
 - Gemeinsamer MGD-Baukasten 1.17: Updates, Weitere Plugins und Lizenz-Anzeige auf dem neuesten Stand.

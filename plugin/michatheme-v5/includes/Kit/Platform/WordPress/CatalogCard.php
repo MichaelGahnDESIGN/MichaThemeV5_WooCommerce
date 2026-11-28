@@ -85,7 +85,9 @@ final class CatalogCard
         $name = (string) $it['name'];
         if ($it['state'] === 'update' && $nonce !== null) {
             $file = (string) $it['updateFile'];
-            $href = 'update.php?action=upgrade-plugin&plugin=' . rawurlencode($file) . '&_wpnonce=' . rawurlencode((string) $nonce('upgrade-plugin_' . $file));
+            // WP kennt das Update noch nicht (Cache) > über UpdateNow frisch holen, sonst direkt WP-Updater
+            $href = ($it['refresh'] ?? false) === true ? UpdateNow::url($file, $nonce)
+                : 'update.php?action=upgrade-plugin&plugin=' . rawurlencode($file) . '&_wpnonce=' . rawurlencode((string) $nonce('upgrade-plugin_' . $file));
 
             return '<a class="mgd-kit-catalog__button" href="' . Text::e($href) . '">Aktualisieren</a>';
         }
