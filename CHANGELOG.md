@@ -2,6 +2,10 @@
 
 Hier steht, was sich von Version zu Version geändert hat. Ältere Einträge bis 0.6.1 stammen aus der frühen Phase (Pre-Alpha).
 
+## [2.2.0] - 2026-11-28
+
+- Gemeinsamer MGD-Baukasten 1.17.0: Updates, Weitere Plugins und Lizenz-Anzeige auf dem neuesten Stand.
+
 ## [2.1.4] - 2026-11-26
 
 - Begleit-Plugin: Lizenzprüfung gleicht jetzt die Plattform ab (wie das Theme).

@@ -24,6 +24,7 @@ final class ToolsPages
     {
         // immer da: ohne Pro-Plugin freundlicher Satz statt "nicht berechtigt" (Befund share)
         \add_submenu_page(Tools::PARENT, ToolsTexts::LICENSE, ToolsTexts::LICENSE, 'manage_options', Tools::PAGE_LICENSE, static fn () => self::license($owner));
+        \add_submenu_page(Tools::PARENT, ToolsTexts::SETTINGS_PAGE, ToolsTexts::SETTINGS_PAGE, 'manage_options', Tools::PAGE_SETTINGS, [ToolsSettings::class, 'page']);
         if (Tools::local($owner) !== null) {
             \add_submenu_page(Tools::PARENT, ToolsTexts::CATALOG, ToolsTexts::CATALOG, 'manage_options', Tools::PAGE_CATALOG, static fn () => self::catalog($owner));
         }
@@ -35,14 +36,17 @@ final class ToolsPages
             if (!\current_user_can('manage_options')) {
                 return;
             }
-            $msg = '';
+            $msg = PluginToggle::message($_GET, CatalogState::wpPlugins());
             $fresh = false;
+            $lic = self::central(Tools::owner());
             if (($_POST['mgd_tools_do'] ?? '') === 'check') {
                 if (\wp_verify_nonce((string) ($_POST[Tools::NONCE] ?? ''), Tools::CHECK_ACTION) === false) {
                     $msg = ToolsTexts::RETRY;
                 } else {
                     $fresh = true;
                     \delete_site_transient('update_plugins');
+                    // Lizenz gleich mit neu fragen
+                    $lic->refresh();
                     $msg = ToolsTexts::CHECKED;
                 }
             }
@@ -53,16 +57,21 @@ final class ToolsPages
                     $installs[(string) $e['name']] = $h;
                 }
             }
-            echo ToolsView::overview(self::rows($fresh), (string) \wp_nonce_field(Tools::CHECK_ACTION, Tools::NONCE, true, false), $msg, $installs);
+            $nonce = static fn (string $a): string => (string) \wp_create_nonce($a);
+            $rows = [...self::rows($fresh, $lic, $nonce), ...self::inactiveRows(Tools::owner(), $nonce)];
+            $at = $lic->enabled() ? $lic->checkedAt() : 0;
+            echo ToolsView::overview($rows, (string) \wp_nonce_field(Tools::CHECK_ACTION, Tools::NONCE, true, false), $msg, $installs, $at > 0 ? (string) \wp_date('d.m.Y H:i', $at) : '');
         } catch (\Throwable) {
             echo '<div class="wrap"><p>' . ToolsTexts::ERROR . '</p></div>';
         }
     }
 
     /** @return list<array<string,mixed>> */
-    public static function rows(bool $fresh = false): array
+    public static function rows(bool $fresh = false, ?LicenseClient $lic = null, ?\Closure $nonce = null): array
     {
         $out = [];
+        $state = $lic?->state();
+        $end = $lic?->periodEnd() ?? 0;
         foreach (Tools::entries() as $e) {
             $st = [];
             try {
@@ -82,8 +91,64 @@ final class ToolsPages
                 'notice' => is_string($st['notice'] ?? null) ? $st['notice'] : '',
                 'settings' => is_array($s) ? Tools::url($s['page']) : '',
                 'details' => $e['slug'] !== '' ? Tools::DETAILS_URL . $e['slug'] : '',
+                // Lizenz je Plugin: Pro-Berechtigungen meldet das Plugin selbst
+                'license' => $state !== null ? LicenseBadge::of(array_keys($e['pro']), $state, $end) : null,
+                // in der Übersicht nur aktive Plugins > nur Deaktivieren
+                'toggle' => PluginToggle::form((string) $e['basename'], (string) $e['name'], true, Tools::PARENT, $nonce),
             ];
         }
+
+        return $out;
+    }
+
+    /**
+     * installierte, aber inaktive MGD-Plugins (melden sich nicht selbst) > aus Katalog + get_plugins (Befund lfk)
+     * @return list<array<string,mixed>>
+     */
+    public static function inactiveRows(string $owner, ?\Closure $nonce): array
+    {
+        $rec = Tools::local($owner);
+        if ($rec === null) {
+            return [];
+        }
+        $active = array_map(static fn (array $e): string => (string) $e['basename'], Tools::entries());
+        $installed = CatalogState::wpPlugins();
+
+        return self::inactiveFrom(CatalogState::fromWp($rec->load()['items']), $active, $installed, $nonce);
+    }
+
+    /**
+     * rein, testbar
+     * @param list<array<string,mixed>> $items CatalogState::apply
+     * @param list<string> $active Basenames aus MGD Tools
+     * @param array<string,mixed> $installed get_plugins()
+     * @return list<array<string,mixed>>
+     */
+    public static function inactiveFrom(array $items, array $active, array $installed, ?\Closure $nonce): array
+    {
+        $out = [];
+        foreach ($items as $it) {
+            $file = is_string($it['file'] ?? null) ? $it['file'] : '';
+            if ($file === '' || ($it['active'] ?? false) === true || in_array($file, $active, true) || !PluginToggle::mgdHeader($installed[$file] ?? null)) {
+                continue;
+            }
+            $name = is_string($it['name'] ?? null) ? $it['name'] : '';
+            $slug = is_string($it['slug'] ?? null) ? $it['slug'] : '';
+            $out[] = [
+                'name' => $name,
+                'icon' => '',
+                'installed' => (string) ($it['installedVersion'] ?? ''),
+                'latest' => is_string($it['version'] ?? null) ? ltrim($it['version'], 'vV') : '',
+                'newer' => false,
+                'state' => 'off',
+                'inactive' => true,
+                'settings' => '',
+                'details' => $slug !== '' ? Tools::DETAILS_URL . $slug : '',
+                'license' => null,
+                'toggle' => PluginToggle::form($file, $name, false, Tools::PARENT, $nonce),
+            ];
+        }
+        usort($out, static fn (array $a, array $b): int => strcasecmp((string) $a['name'], (string) $b['name']));
 
         return $out;
     }
@@ -126,7 +191,8 @@ final class ToolsPages
     public static function catalog(string $owner): void
     {
         try {
-            echo ToolsView::wrap(ToolsTexts::CATALOG, '', RecommendationsView::render(Tools::local($owner), $owner));
+            $lic = self::central($owner);
+            echo ToolsView::wrap(ToolsTexts::CATALOG, PluginToggle::message($_GET, CatalogState::wpPlugins()), RecommendationsView::render(Tools::local($owner), $owner, $lic));
         } catch (\Throwable) {
             echo '<div class="wrap"><p>' . ToolsTexts::ERROR . '</p></div>';
         }
