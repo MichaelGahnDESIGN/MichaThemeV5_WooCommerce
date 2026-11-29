@@ -6,7 +6,41 @@ Theme von Michael Gahn DESIGN mit Hell-/Dunkelmodus, vielen Optionen und rechtss
 
 ⚠️ Bitte vor jedem Update eine Sicherung von Shop und Datenbank machen. Neue Versionen am besten zuerst in einem Test-Shop ausprobieren.
 
-## Lizenzprüfung (ab Version 2.3.0)
+<!-- MGD-RELATED:START -->
+## Skill-Empfehlungen
+
+## Verwandte MGD Projekte
+
+<details><summary>Alle MGD-Skills und Werkzeuge anzeigen</summary>
+
+| Projekt | Befehl | Wofür |
+|---|---|---|
+| [MGD_Todo_SKILL](https://github.com/MichaelGahnDESIGN/MGD_Todo_SKILL) | `/todo` | Aufgabenliste in einer HTML-Datei, dazu /board, /wissen, /fragenkatalog, /prozesse |
+| [MGD_DEV_SKILL](https://github.com/MichaelGahnDESIGN/MGD_DEV_SKILL) | `/dev` | Release, Sync, Backup, Cleanup, Tests und Wissensdokumentation |
+| [MGD_Autopilot_SKILL](https://github.com/MichaelGahnDESIGN/MGD_Autopilot_SKILL) | `/autopilot` | Projektziele sicher unbeaufsichtigt abarbeiten |
+| [MGD_Backup_SKILL](https://github.com/MichaelGahnDESIGN/MGD_Backup_SKILL) | `/backup` | Backups lokal, NAS und Cloud mit Prüfsummen |
+| [MGD_AI-Thread](https://github.com/MichaelGahnDESIGN/MGD_AI-Thread) | `/thread` | Ehrliche Übergabe, bevor das Kontextfenster voll ist |
+| [MGD_ProjectClean_SKILL](https://github.com/MichaelGahnDESIGN/MGD_ProjectClean_SKILL) | `/projectclean` | Abschluss und Aufräumen: Version, Tests, Commit, Doku, Backup |
+| [MGD_Living-Documentation](https://github.com/MichaelGahnDESIGN/MGD_Living-Documentation) | `/doku` | Lebendige Dokumentation: keine Entscheidung geht verloren |
+| [MGD_BugReport_SKILL](https://github.com/MichaelGahnDESIGN/MGD_BugReport_SKILL) | `/bugreport` | Handbuch für Bug-Reports, Feedback und QA in Apps |
+| [MGD_AI-PlayTest_SKILL](https://github.com/MichaelGahnDESIGN/MGD_AI-PlayTest_SKILL) | `/playtest` | Test aus Nutzerperspektive für KI-gebaute Funktionen |
+| [MGD_AI-Testaccount_SKILL](https://github.com/MichaelGahnDESIGN/MGD_AI-Testaccount_SKILL) | `/testaccount` | Testkonten per Plus-Adresse mit klaren Sicherheitsregeln |
+| [MGD_Software-Updater_SKILL](https://github.com/MichaelGahnDESIGN/MGD_Software-Updater_SKILL) | `/software-updater` | Update-Systeme planen und umsetzen |
+| [MGD_Divi5-Dev_SKILL](https://github.com/MichaelGahnDESIGN/MGD_Divi5-Dev_SKILL) | `/divi` | WordPress und Divi 5: Animationen, Plugins, Child-Themes |
+| [MGD_JTL-OPC_SKILL](https://github.com/MichaelGahnDESIGN/MGD_JTL-OPC_SKILL) | `/jtl-opc` | JTL-Shop-5-Seiten im OnPage Composer automatisch befüllen |
+| [MGD-SEO](https://github.com/MichaelGahnDESIGN/MGD-SEO) | `/seo` | SEO-Skill mit lokalem Prüfkern |
+| [MGD-Motion-Graphics-Video-Skill](https://github.com/MichaelGahnDESIGN/MGD-Motion-Graphics-Video-Skill) | `/mgd-video` | Reels, YouTube, Werbefilme und Animationen |
+| [MGD-Foundry-VTT_Skill](https://github.com/MichaelGahnDESIGN/MGD-Foundry-VTT_Skill) | `/vttl-notizbuch` | Foundry VTT und D&D-Notizbücher |
+| [MGD_AI-Basic-Projektordner_TOOL](https://github.com/MichaelGahnDESIGN/MGD_AI-Basic-Projektordner_TOOL) | `Vorlage` | Projektordner für ChatGPT Codex, Cowork und Claude Code |
+| [MGD_Docker_Projektbuilder](https://github.com/MichaelGahnDESIGN/MGD_Docker_Projektbuilder) | `Generator` | Docker-Plattform-Gerüste aus sechs Fragen |
+| [MGD_Claude-Codex_MCP](https://github.com/MichaelGahnDESIGN/MGD_Claude-Codex_MCP) | `MCP` | Lokales MCP für Aufgaben, Chat und Übergaben zwischen KI-Agenten |
+
+</details>
+
+Mit `/skill-update` (im Todo-Skill) holst du alle lokal installierten MGD-Skills auf den neuesten Stand.
+<!-- MGD-RELATED:END -->
+
+## Lizenzprüfung (ab Version 0.6.1)
 
 Die Lizenzprüfung läuft nur noch per HTTPS. Der Lizenzcode steht nicht in Adressen (URLs), sondern im Kopfteil der Anfrage. Theme und Plugin immer gemeinsam aktualisieren. [Details und Grenzen](docs/LIZENZTRANSPORT.md).
 
@@ -15,7 +49,7 @@ Die Lizenzprüfung läuft nur noch per HTTPS. Der Lizenzcode steht nicht in Adre
 35 Free-Funktionen sind aufgeführt (fertig oder noch in Arbeit, den Stand zeigt die Liste). Dieses Repo enthält ausschließlich die kostenlosen Funktionen.
 Die vollständige Liste mit Status steht in [`docs/FEATURES.md`](docs/FEATURES.md), offene Punkte in [`TODO.md`](TODO.md).
 
-## Aussehen (ab Version 2.3.0)
+## Aussehen (ab Version 0.3.0)
 
 Hell: Weiß und Hellgrau. Dunkel: Anthrazit. Der Standard-Akzent ist Rot und lässt sich in den Theme-Einstellungen ändern. Rot steht nur bei bedienbaren Dingen (Kaufen-Button, Menüpunkt, Seitenzahl). Alle anderen Buttons sind neutral. Der Hell/Dunkel-Umschalter sitzt standardmäßig in der Kopfzeile.
 
@@ -27,7 +61,7 @@ Eingebunden ist er in der Einstellungsseite des Plugins MichaThemeV5: bei WooCom
 
 Ehrlich gesagt: Die Plugins sind bisher in Test- und Demo-Umgebungen geprüft. Mach vor dem Einsatz in deinem Shop eine Sicherung.
 
-## Icon-Leiste in der Kopfzeile (ab Version 2.3.0)
+## Icon-Leiste in der Kopfzeile (ab Version 0.4.0)
 
 Von links nach rechts: Hell/Dunkel-Schalter, Glocke, Merkliste, Favoriten, Konto, Warenkorb. Die Suche bleibt in der Mitte. Glocke, Merkliste und Favoriten sind unsichtbar, solange nichts drin ist.
 
@@ -38,7 +72,7 @@ Von links nach rechts: Hell/Dunkel-Schalter, Glocke, Merkliste, Favoriten, Konto
 
 Mehr dazu: [`docs/ICON-LEISTE.md`](docs/ICON-LEISTE.md).
 
-## Plugin MichaThemeV5 (ab Version 2.3.0)
+## Plugin MichaThemeV5 (ab Version 0.5.0)
 
 Das Plugin ist die bequeme Einstellungsseite für das Theme. Das Theme läuft auch ohne Plugin, dann stellst du alles wie bisher im Customizer ein.
 
@@ -53,7 +87,7 @@ Datenschutz: Für die Lizenzprüfung gehen nur Lizenzcode und Domain an https://
 
 Verträglichkeit: Das Plugin lädt Skripte und Stile nur auf seinen eigenen Admin-Seiten. Im Shop und in Seitenbaukästen wie Divi oder Elementor tut es nichts.
 
-## Favicon (ab Version 2.3.0)
+## Favicon (ab Version 1.5.1)
 
 Das Favicon ist das kleine Bild im Browser-Tab.
 
@@ -65,7 +99,7 @@ Das Favicon ist das kleine Bild im Browser-Tab.
   4. Veröffentlichen.
 - Entfernst du dein Icon wieder, erscheint automatisch das Logo.
 
-## Datenschutz: Aktiv-Meldung (ab Version 2.3.0, Schalter im neuen Dashboard ab 1.6.0)
+## Datenschutz: Aktiv-Meldung (ab Version 1.5.0, Schalter im neuen Dashboard ab 1.6.0)
 
 Kurz gesagt: Das **Plugin** MichaThemeV5 meldet sich höchstens einmal am Tag bei theme.michael-gahn.de. So wissen wir, wie viele Shops es nutzen, und können Updates bereitstellen.
 
@@ -92,7 +126,7 @@ Kurz gesagt: Das **Plugin** MichaThemeV5 meldet sich höchstens einmal am Tag be
 3. Nimm den Haken bei „Installation bei Michael Gahn DESIGN melden“ weg.
 4. Klicke auf **Speichern**.
 
-Seit Version 2.3.0 gibt es den Schalter nur noch an dieser Stelle. Unten in den Einstellungen steht er nicht mehr.
+Seit Version 1.6.0 gibt es den Schalter nur noch an dieser Stelle. Unten in den Einstellungen steht er nicht mehr.
 
 Danach wird nichts mehr gesendet, und dein Eintrag auf der Plattform wird gelöscht. Plugin und Theme funktionieren genauso weiter wie vorher.
 
@@ -103,7 +137,7 @@ Danach wird nichts mehr gesendet, und dein Eintrag auf der Plattform wird gelös
 - Updates: Das Plugin fragt die Update-Datei höchstens einmal am Tag über dieselbe Meldung ab. Sonst und bei einer Störung nimmt es wie bisher die feste Datei. Die Sicherheitsprüfungen (Prüfsumme, Größe, Pfade, kein automatisches Update) bleiben gleich.
 - Löschst du das Plugin, werden auch die gespeicherten Daten der Aktiv-Meldung entfernt. Einträge ohne Meldung seit 12 Monaten löscht die Plattform selbst.
 
-## Demo-Artikel importieren und entfernen (ab Version 2.3.0)
+## Demo-Artikel importieren und entfernen (ab Version 0.6.0)
 
 Mit einem Klick bekommt dein Test-Shop 16 Beispielartikel in 4 Kategorien (je 3 Platzhalterbilder, ohne Internetzugriff). Voraussetzung: WooCommerce ist aktiv.
 
@@ -117,6 +151,19 @@ Entfernen löscht nur markierte Demo-Einträge. Eigene Artikel bleiben. Bitte vo
 
 Dieses Repo enthält nur die kostenlosen Funktionen (Free). Pro-Funktionen und Erweiterungen werden separat und privat ausgeliefert und sind nicht Teil dieses Repos; Informationen, Kauf und Verwaltung unter https://theme.michael-gahn.de (Konto erforderlich).
 
+## Rechtliches
+
+Alle rechtlichen Angaben sind technische Hinweise zum Stand der Erstellung und keine Rechtsberatung. Vor Veröffentlichung von einer Anwältin oder einem Anwalt prüfen lassen.
+
+## Paketprüfung für Katalogfreigaben
+
+Der GitHub-Check `packages` baut das uploadfertige Begleitplugin einschließlich Theme und prüft Versionen, die vollständige Theme-Prüfliste und ausgeschlossene Entwicklungsdateien. Er läuft bei Pull Requests, auf `main` und bei neuen `v*`-Tags. Neue Katalogfreigaben benötigen zusätzlich die serverseitige Prüfung des veröffentlichten ZIPs gegen Git und SHA-256. Die bestehende Version 2.3.0 bleibt als bereits abgenommene Bestandsfreigabe erhalten; dieser CI-Nachweis wird nicht rückwirkend behauptet.
+
+Alle MGD-Plugins für WordPress, Shopware, JTL und Shopify findest du im Katalog: [theme.michael-gahn.de/plugins](https://theme.michael-gahn.de/plugins).
+
+<!-- MGD-LEGAL -->
+---
+
 ## Lizenz
 
 Das Theme ist proprietär (so steht es auch in `style.css`): Copyright (c) 2026 Michael Gahn DESIGN, alle Rechte vorbehalten. Der Text steht in der Datei [`LICENSE`](LICENSE).
@@ -126,10 +173,35 @@ Das Theme ist proprietär (so steht es auch in `style.css`): Copyright (c) 2026 
 
 Das ist keine Rechtsberatung; die Lizenzfrage wird noch rechtlich geprüft.
 
-## Rechtliches
+## Impressum
 
-Alle rechtlichen Angaben sind technische Hinweise zum Stand der Erstellung und keine Rechtsberatung. Vor Veröffentlichung von einer Anwältin oder einem Anwalt prüfen lassen.
+**Angaben gemäß § 5 DDG (Digitale-Dienste-Gesetz)**
 
-## Paketprüfung für Katalogfreigaben
+Michael Gahn DESIGN  
+Michael Gahn  
+Dr.-Theodor-Brugsch Str. 12  
+08529 Plauen  
+Sachsen  
+Deutschland
 
-Der GitHub-Check `packages` baut das uploadfertige Begleitplugin einschließlich Theme und prüft Versionen, die vollständige Theme-Prüfliste und ausgeschlossene Entwicklungsdateien. Er läuft bei Pull Requests, auf `main` und bei neuen `v*`-Tags. Neue Katalogfreigaben benötigen zusätzlich die serverseitige Prüfung des veröffentlichten ZIPs gegen Git und SHA-256. Die bestehende Version 2.3.0 bleibt als bereits abgenommene Bestandsfreigabe erhalten; dieser CI-Nachweis wird nicht rückwirkend behauptet.
+Tel.: +49 (0) 151 59156639  
+E-Mail: Anfrage@Michael-Gahn.de
+
+Umsatzsteuer-Identifikationsnummer gemäß § 27 a Umsatzsteuergesetz:  
+Steuernummer: 223/222/02451  
+Ust-ID: DE288143343
+
+Wir sind zur Teilnahme an einem Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle weder verpflichtet noch bereit.
+
+**Redaktionell verantwortlich:**
+
+Michael Gahn DESIGN  
+Michael Gahn  
+Dr.-Theodor-Brugsch Str. 12  
+08529 Plauen  
+Sachsen  
+Deutschland
+
+Tel.: +49 (0) 151 59156639  
+E-Mail: Anfrage@Michael-Gahn.de
+<!-- /MGD-LEGAL -->
