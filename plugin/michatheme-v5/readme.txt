@@ -3,7 +3,7 @@ Contributors: michaelgahndesign
 Requires at least: 6.4
 Tested up to: 7.1
 Requires PHP: 8.1
-Stable tag: 2.4.1
+Stable tag: 2.5.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -18,6 +18,13 @@ Die Aktiv-Meldung (höchstens einmal am Tag an theme.michael-gahn.de: Plugin, Ve
 Datenschutz: Zur Lizenzprüfung gehen nur Lizenzcode und Domain an https://theme.michael-gahn.de. Die Plugin-Empfehlungen werden nur im Admin geladen. Besucher Ihres Shops sind nicht betroffen.
 
 == Changelog ==
+
+= 2.5.0 =
+* Neues MGD-Design für die Einstellungsseiten: dunkler Kopf in Anthrazit mit leichtem Rot, Umschalter Automatisch · Hell · Dunkel, ein roter Hauptknopf.
+* Ruhiger gestaltet: keine farbigen Streifen links, keine Kästen im Kasten.
+* Die eigene Admin-Schrift „Inter“ ist raus, auf sehr schmalen Handys ragt nichts mehr seitlich raus.
+* Gemeinsamer MGD-Baukasten 1.21.8.
+* Dein Shop (das, was Kunden sehen) ändert sich nicht.
 
 = 2.4.1 =
 * Neue Karte Konto: Shop mit dem Kundenkonto auf theme.michael-gahn.de verbinden (Gemeinsamer MGD-Baukasten 1.20.2).

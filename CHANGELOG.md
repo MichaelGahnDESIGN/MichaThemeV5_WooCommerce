@@ -2,6 +2,14 @@
 
 Hier steht, was sich von Version zu Version geändert hat. Ältere Einträge bis 0.6.1 stammen aus der frühen Phase (Pre-Alpha).
 
+## [2.5.0] - 2026-12-03
+
+- Neues MGD-Design für die Einstellungsseiten: dunkler Kopf in Anthrazit mit leichtem Rot, Umschalter Automatisch · Hell · Dunkel, ein roter Hauptknopf.
+- Ruhiger gestaltet: keine farbigen Streifen links, keine Kästen im Kasten.
+- Die eigene Admin-Schrift „Inter“ ist raus, auf sehr schmalen Handys ragt nichts mehr seitlich raus.
+- Gemeinsamer MGD-Baukasten 1.21.8.
+- Dein Shop (das, was Kunden sehen) ändert sich nicht.
+
 ## [2.4.1] - 2026-12-03
 
 - Neue Karte Konto: Shop mit dem Kundenkonto auf theme.michael-gahn.de verbinden (Baukasten 1.20.2).
