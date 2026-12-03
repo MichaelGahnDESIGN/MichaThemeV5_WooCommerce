@@ -6,6 +6,8 @@
 - Ruhiger gestaltet: keine farbigen Streifen links, keine Kästen im Kasten.
 - Die eigene Admin-Schrift „Inter“ ist raus, auf sehr schmalen Handys ragt nichts mehr seitlich raus.
 - Gemeinsamer MGD-Baukasten 1.21.9.
+- Behoben: Im Dunkeln bleiben Auswahlfelder unter Maus und Tastatur lesbar.
+- Behoben: „Code anzeigen“ auf der Lizenz-Seite funktioniert wieder.
 - Dein Shop (das, was Kunden sehen) ändert sich nicht.
 
 ## 2.4.1
