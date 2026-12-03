@@ -102,6 +102,8 @@ try {
         'repo' => 'MichaThemeV5_WooCommerce',
         'settings' => ['page' => 'michatheme-v5', 'legacy' => ['michatheme-v5-license', 'michatheme-v5-updates', 'michatheme-v5-info', 'michatheme-v5-catalog'], 'title' => 'MichaThemeV5', 'cap' => 'manage_options', 'frame' => true, 'intro' => 'Hier stellst du MichaThemeV5 ein.', 'render' => ['MT_Admin', 'page_tools']],
         'license' => false,
+        // Pro läuft über unseren Reiter "Lizenzen"
+        'ownPro' => true,
     ]);
 } catch (\Throwable $e) {
     // Baukasten kaputt > Plugin läuft trotzdem voll

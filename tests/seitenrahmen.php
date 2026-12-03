@@ -30,4 +30,5 @@ $ok('aktiver Reiter Lizenzen', preg_match('/nav-tab-active"[^>]*aria-current="pa
 
 $main = (string) file_get_contents($root . '/michatheme-v5.php');
 $ok('Baukasten baut den Rahmen (frame + intro)', str_contains($main, "'frame' => true") && str_contains($main, "'intro' => 'Hier stellst du MichaThemeV5 ein.'"));
+$ok('Baukasten kennt unseren Reiter Lizenzen (ownPro)', str_contains($main, "'ownPro' => true"));
 exit($fails === 0 ? 0 : 1);
