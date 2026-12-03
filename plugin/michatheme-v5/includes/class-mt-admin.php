@@ -140,7 +140,7 @@ final class MT_Admin
         // Kopf + Hell/Dunkel Umschalter (einheitliches MGD Design), WP Hinweise landen unter den Reitern
         echo '<div class="wrap">' . Look::inline() . PageRenderer::frame(
             $title,
-            'Version ' . MT_PLUGIN_VERSION . ' · ' . (self::INTROS[$page] ?? ''),
+            (isset(self::INTROS[$page]) ? self::INTROS[$page] . '. ' : '') . 'Version ' . MT_PLUGIN_VERSION,
             Look::modeSwitch(),
             $note . $body, // bereits escaped (FieldRenderer/PageRenderer)
             self::nav($page) . '<hr class="wp-header-end">'
@@ -159,7 +159,7 @@ final class MT_Admin
             echo '<div class="mtadm mtadm-page"><section class="mtadm-card"><h2>Das Theme MichaThemeV5 ist nicht aktiv</h2>'
                 . '<p>Die Einstellungen gehören zum Theme. Bitte richten Sie das Theme zuerst auf der Info-Seite ein oder aktivieren Sie es unter Design › Themes.</p>'
                 . '<p><a class="mtadm-primary" href="' . esc_url(self::url('info')) . '">Zur Info-Seite</a></p></section></div>';
-            self::wrap('MichaThemeV5 · Einstellungen', 'settings', (string) ob_get_clean());
+            self::wrap('MichaThemeV5 Einstellungen', 'settings', (string) ob_get_clean());
 
             return;
         }
@@ -184,7 +184,7 @@ final class MT_Admin
             'presetFormOpen' => '<form method="post" action="' . esc_url(admin_url('admin-post.php')) . '"><input type="hidden" name="action" value="mt_apply_preset">' . wp_nonce_field('mt_apply_preset', '_wpnonce', true, false),
             'mediaButtons' => true,
         ]);
-        self::wrap('MichaThemeV5 · Einstellungen', 'settings', (string) ob_get_clean());
+        self::wrap('MichaThemeV5 Einstellungen', 'settings', (string) ob_get_clean());
     }
 
     public static function handle_save_settings(): void
@@ -239,7 +239,7 @@ final class MT_Admin
         $html = PageRenderer::license(MT_License::describe(), [
             'formOpen' => $form, 'formClose' => '</form>', 'hasToken' => MT_License::has_token(), 'masked' => MT_License::masked(), 'shopUrl' => MT_SHOP_URL,
         ]);
-        self::wrap('MichaThemeV5 · Lizenzen', 'license', $html);
+        self::wrap('MichaThemeV5 Lizenzen', 'license', $html);
     }
 
     public static function handle_license(): void
@@ -294,7 +294,7 @@ final class MT_Admin
         $form = '<form method="post" action="' . esc_url(admin_url('admin-post.php')) . '"><input type="hidden" name="action" value="mt_catalog_refresh">' . wp_nonce_field('mt_catalog_refresh', '_wpnonce', true, false);
         $res = MT_Catalog::load(false);
         $html = PageRenderer::catalog($res, ['formOpen' => $form, 'formClose' => '</form>']);
-        self::wrap('MichaThemeV5 · Plugin-Empfehlungen', 'catalog', $html);
+        self::wrap('MichaThemeV5 Plugin-Empfehlungen', 'catalog', $html);
     }
 
     public static function handle_catalog_refresh(): void
@@ -336,7 +336,7 @@ final class MT_Admin
             'links' => [['label' => 'Anleitung und Quellcode auf GitHub', 'url' => 'https://github.com/MichaelGahnDESIGN/MichaThemeV5_WooCommerce'], ['label' => 'Webseite', 'url' => MT_SHOP_URL]],
             'changelog' => $changelog,
         ]) . '</div>';
-        self::wrap('MichaThemeV5 · Info', 'info', $html);
+        self::wrap('MichaThemeV5 Info', 'info', $html);
     }
 
     private static function installer_card(?string $installed, bool $active): string
