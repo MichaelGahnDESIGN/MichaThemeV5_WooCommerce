@@ -3,7 +3,7 @@ Contributors: michaelgahndesign
 Requires at least: 6.4
 Tested up to: 7.1
 Requires PHP: 8.1
-Stable tag: 2.5.0
+Stable tag: 2.5.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -18,6 +18,13 @@ Die Aktiv-Meldung (höchstens einmal am Tag an theme.michael-gahn.de: Plugin, Ve
 Datenschutz: Zur Lizenzprüfung gehen nur Lizenzcode und Domain an https://theme.michael-gahn.de. Die Plugin-Empfehlungen werden nur im Admin geladen. Besucher Ihres Shops sind nicht betroffen.
 
 == Changelog ==
+
+= 2.5.1 =
+* Die Einstellungsseiten sehen jetzt aus wie bei allen MGD-Plugins: ein Kopf mit Logo, kurzer Erklärung, Hell-Dunkel-Schalter und „Jetzt prüfen“.
+* Im Modus „Einfach“ erklärt eine leere Gruppe jetzt, dass dort nur Einstellungen für Experten liegen.
+* Farben nur noch in Schwarz, Weiß und Rot. Bunt sind nur Hinweiskästen.
+* Gemeinsamer MGD-Baukasten 1.22.1.
+* Dein Shop (das, was Kunden sehen) ändert sich nicht.
 
 = 2.5.0 =
 * Neues MGD-Design für die Einstellungsseiten: dunkler Kopf in Anthrazit mit leichtem Rot, Umschalter Automatisch · Hell · Dunkel, ein roter Hauptknopf.

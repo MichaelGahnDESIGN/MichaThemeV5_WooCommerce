@@ -3,7 +3,7 @@
  * Plugin Name: MGD MichaThemeV5
  * Plugin URI: https://theme.michael-gahn.de/plugins/plugin-michatheme-v5-woocommerce
  * Description: Einstellungsseite, Lizenzverwaltung und Theme-Einrichtung für das Theme MichaThemeV5.
- * Version: 2.5.0
+ * Version: 2.5.1
  * Requires at least: 6.4
  * Requires PHP: 8.1
  * Author: Michael Gahn DESIGN
@@ -15,9 +15,9 @@
 
 defined('ABSPATH') || exit;
 
-define('MT_PLUGIN_VERSION', '2.5.0');
+define('MT_PLUGIN_VERSION', '2.5.1');
 // Theme-Version, die im Plugin-ZIP mitgeliefert wird, und die kleinste Version, mit der das Plugin zusammenarbeitet
-define('MT_PLUGIN_THEME_BUNDLED', '2.5.0');
+define('MT_PLUGIN_THEME_BUNDLED', '2.5.1');
 define('MT_PLUGIN_THEME_MIN', '0.5.0');
 define('MT_PLUGIN_FILE', __FILE__);
 define('MT_PLUGIN_DIR', plugin_dir_path(__FILE__));
@@ -100,7 +100,7 @@ try {
     Setup::tools(__FILE__, 'michatheme-v5-woocommerce', 'woocommerce', MT_PLUGIN_VERSION, 'MichaThemeV5', MT_Plugin::$updater, [
         'slug' => 'plugin-michatheme-v5-woocommerce',
         'repo' => 'MichaThemeV5_WooCommerce',
-        'settings' => ['page' => 'michatheme-v5', 'legacy' => ['michatheme-v5-license', 'michatheme-v5-updates', 'michatheme-v5-info', 'michatheme-v5-catalog'], 'title' => 'MichaThemeV5', 'cap' => 'manage_options', 'render' => ['MT_Admin', 'page_tools']],
+        'settings' => ['page' => 'michatheme-v5', 'legacy' => ['michatheme-v5-license', 'michatheme-v5-updates', 'michatheme-v5-info', 'michatheme-v5-catalog'], 'title' => 'MichaThemeV5', 'cap' => 'manage_options', 'frame' => true, 'intro' => 'Hier stellst du MichaThemeV5 ein.', 'render' => ['MT_Admin', 'page_tools']],
         'license' => false,
     ]);
 } catch (\Throwable $e) {
