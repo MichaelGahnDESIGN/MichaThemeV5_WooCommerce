@@ -2,6 +2,7 @@
 defined('ABSPATH') || exit;
 
 use MichaThemeV5\Plugin\{FieldRenderer, PageRenderer};
+use Mgd\MichaThemeV5\Kit\Ui\Look;
 
 /**
  * Eine Seite unter MGD Tools mit Reitern: Einstellungen · Lizenzen · Info. Updates und Weitere Plugins macht MGD Tools (Baukasten).
@@ -10,6 +11,9 @@ use MichaThemeV5\Plugin\{FieldRenderer, PageRenderer};
 final class MT_Admin
 {
     private const SLUGS = ['settings' => 'michatheme-v5', 'license' => 'michatheme-v5-license', 'catalog' => 'michatheme-v5-catalog', 'updates' => 'michatheme-v5-updates', 'info' => 'michatheme-v5-info'];
+
+    // kurzer Satz im Kopf je Reiter
+    private const INTROS = ['settings' => 'Farben, Schrift und Layout vom Theme', 'license' => 'Lizenzcode für das Theme', 'catalog' => 'Weitere Plugins', 'info' => 'Theme einrichten, sichern und prüfen'];
 
     private const MESSAGES = [
         'saved' => ['ok', 'Einstellungen gespeichert.'],
@@ -123,20 +127,24 @@ final class MT_Admin
 
     private static function wrap(string $title, string $page, string $body): void
     {
-        echo '<div class="wrap"><h1>' . esc_html($title) . '</h1>';
-        echo self::nav($page);
+        $note = '';
         $msg = isset($_GET['mt_msg']) ? sanitize_key(wp_unslash($_GET['mt_msg'])) : '';
         if (isset(self::MESSAGES[$msg])) {
             [$kind, $text] = self::MESSAGES[$msg];
-            $extra = '';
             if ($msg === 'saved' && isset($_GET['n'])) {
                 $n = (int) $_GET['n'];
                 $text = $n === 1 ? '1 Einstellung gespeichert.' : $n . ' Einstellungen gespeichert.';
             }
-            echo '<div class="notice notice-' . ($kind === 'ok' ? 'success' : 'error') . '" role="status"><p>' . esc_html($text) . $extra . '</p></div>';
+            $note = '<div class="notice notice-' . ($kind === 'ok' ? 'success' : 'error') . '" role="status"><p>' . esc_html($text) . '</p></div>';
         }
-        echo $body; // bereits escaped (FieldRenderer/PageRenderer)
-        echo '</div>';
+        // Kopf + Hell/Dunkel Umschalter (einheitliches MGD Design), WP Hinweise landen unter den Reitern
+        echo '<div class="wrap">' . Look::inline() . PageRenderer::frame(
+            $title,
+            'Version ' . MT_PLUGIN_VERSION . ' · ' . (self::INTROS[$page] ?? ''),
+            Look::modeSwitch(),
+            $note . $body, // bereits escaped (FieldRenderer/PageRenderer)
+            self::nav($page) . '<hr class="wp-header-end">'
+        ) . '</div>';
     }
 
     // Einstellungen
