@@ -9,6 +9,8 @@ namespace Mgd\MichaThemeV5\Kit\Platform\WordPress;
 final class UpdateNow
 {
     public const ACTION = 'mgd_tools_update';
+    // war das Plugin vor dem Update aktiv? > danach wieder an (Befund A19c: WP schaltet beim Ersetzen aus, Reaktivierung nur per iframe)
+    public const REACTIVATE = 'mgd_tools_reactivate';
 
     public static function nonceAction(string $file): string
     {
@@ -18,6 +20,36 @@ final class UpdateNow
     public static function url(string $file, \Closure $nonce): string
     {
         return 'admin-post.php?' . http_build_query(['action' => self::ACTION, 'plugin' => $file, '_wpnonce' => (string) $nonce(self::nonceAction($file))]);
+    }
+
+    /** nach dem Update: vorher aktive MGD-Plugins wieder einschalten (still, ohne Weiterleitung). Rückgabe = eingeschaltet */
+    public static function reactivate(mixed $upgrader = null, mixed $extra = []): array
+    {
+        $done = [];
+        try {
+            $list = (array) \get_site_transient(self::REACTIVATE);
+            if ($list === [] || !is_array($extra) || ($extra['type'] ?? '') !== 'plugin' || ($extra['action'] ?? '') !== 'update') {
+                return [];
+            }
+            $files = isset($extra['plugins']) && is_array($extra['plugins']) ? $extra['plugins'] : (isset($extra['plugin']) ? [$extra['plugin']] : []);
+            foreach ($files as $f) {
+                if (!is_string($f) || !isset($list[$f])) {
+                    continue;
+                }
+                $network = $list[$f] === 'network';
+                if (!\is_plugin_active($f)) {
+                    $r = \activate_plugin($f, '', $network, true);
+                    if ($r === null) {
+                        $done[] = $f;
+                    }
+                }
+                unset($list[$f]);
+            }
+            $list === [] ? \delete_site_transient(self::REACTIVATE) : \set_site_transient(self::REACTIVATE, $list, 900);
+        } catch (\Throwable) {
+        }
+
+        return $done;
     }
 
     public static function handle(string $owner): void
@@ -30,6 +62,12 @@ final class UpdateNow
             if (!$ok) {
                 \wp_safe_redirect(\admin_url('admin.php?page=' . Tools::PAGE_CATALOG));
                 exit;
+            }
+            // Aktiv-Zustand merken (je Datei, 15 Min), upgrader_process_complete stellt ihn wieder her
+            if (function_exists('is_plugin_active') && \is_plugin_active($file)) {
+                $list = (array) \get_site_transient(self::REACTIVATE);
+                $list[$file] = (function_exists('is_plugin_active_for_network') && \is_plugin_active_for_network($file)) ? 'network' : 'site';
+                \set_site_transient(self::REACTIVATE, $list, 900);
             }
             // Kit-Update-Caches + WP-Angebot verwerfen, neu fragen
             global $wpdb;

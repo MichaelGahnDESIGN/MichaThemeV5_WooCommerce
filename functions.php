@@ -7,7 +7,7 @@
 
 defined('ABSPATH') || exit;
 
-define('MT_VERSION', '2.3.0');
+define('MT_VERSION', '2.4.1');
 
 require_once __DIR__ . '/inc/options.php';
 require_once __DIR__ . '/inc/license.php';

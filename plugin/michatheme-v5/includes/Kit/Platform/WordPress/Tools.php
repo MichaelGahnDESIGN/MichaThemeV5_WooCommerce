@@ -284,12 +284,34 @@ final class Tools
                 LicenseStatusCard::ajax(ToolsPages::central($product));
             }
         });
+        // Updates auch für INAKTIVE MGD-Plugins (Befund A19e), nur Besitzer, nur Admin mit Update-Recht oder Cron
+        \add_action('init', static function () use ($own, $product): void {
+            $cron = function_exists('wp_doing_cron') && \wp_doing_cron();
+            if ($own() && ($cron || (\is_admin() && \current_user_can('update_plugins')))) {
+                InactiveUpdates::register($product);
+            }
+        }, 20);
+        // nach dem Update aktive Plugins wieder an (jede Kopie, Transient sorgt für nur 1x)
+        \add_action('upgrader_process_complete', [UpdateNow::class, 'reactivate'], 20, 2);
         // Aktualisieren-Knopf (UpdateNow), nur der Besitzer antwortet
         \add_action('admin_post_' . UpdateNow::ACTION, static function () use ($own, $product): void {
             if ($own()) {
                 UpdateNow::handle($product);
             }
         });
+        // Konto verbinden/trennen + REST-Prüfpfad für den Domain-Rückruf (Kit 1.19), nur der Besitzer
+        \add_action('admin_post_' . AccountLink::ACTION, static function () use ($own): void {
+            if ($own()) {
+                AccountLink::handle();
+            }
+        });
+        \add_action('rest_api_init', static function () use ($own): void {
+            if ($own()) {
+                AccountLink::restRoute();
+            }
+        });
+        // Rückruf ohne REST (Kit 1.20.2), ganz früh vor Wartungsmodus/Sicherheits-Plugins, jede Kopie darf (gleicher Speicher)
+        \add_action('init', [AccountLink::class, 'earlyAnswer'], 0);
         // an/aus Knopf (PluginToggle), nur der Besitzer antwortet
         \add_action('admin_post_' . PluginToggle::ACTION, static function () use ($own, $product): void {
             if ($own()) {

@@ -1,5 +1,9 @@
 # Änderungen am Plugin MichaThemeV5 (WooCommerce)
 
+## 2.4.1
+
+- Neue Karte Konto: Shop mit dem Kundenkonto auf theme.michael-gahn.de verbinden (Gemeinsamer MGD-Baukasten 1.20.2).
+
 ## 2.3.0
 
 - Gemeinsamer MGD-Baukasten 1.18.

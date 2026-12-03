@@ -2,6 +2,10 @@
 
 Hier steht, was sich von Version zu Version geändert hat. Ältere Einträge bis 0.6.1 stammen aus der frühen Phase (Pre-Alpha).
 
+## [2.4.1] - 2026-12-03
+
+- Neue Karte Konto: Shop mit dem Kundenkonto auf theme.michael-gahn.de verbinden (Baukasten 1.20.2).
+
 ## [2.3.0] - 2026-11-28
 
 - Gemeinsamer MGD-Baukasten 1.18.
