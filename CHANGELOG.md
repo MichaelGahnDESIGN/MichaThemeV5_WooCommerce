@@ -7,7 +7,7 @@ Hier steht, was sich von Version zu Version geändert hat. Ältere Einträge bis
 - Die Einstellungsseiten sehen jetzt aus wie bei allen MGD-Plugins: ein Kopf mit Logo, kurzer Erklärung, Hell-Dunkel-Schalter und „Jetzt prüfen“.
 - Im Modus „Einfach“ erklärt eine leere Gruppe jetzt, dass dort nur Einstellungen für Experten liegen.
 - Farben nur noch in Schwarz, Weiß und Rot. Bunt sind nur Hinweiskästen.
-- Gemeinsamer MGD-Baukasten 1.22.1.
+- Gemeinsamer MGD-Baukasten 1.22.2.
 - Dein Shop (das, was Kunden sehen) ändert sich nicht.
 
 ## [2.5.0] - 2026-12-03

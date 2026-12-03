@@ -89,6 +89,8 @@
 .mgd-ui.mt-frame .mtadm .mtadm-nav a:not(.button):not(.mgd-ui-btn):not(.mgd-kit-catalog__button) { color: var(--mgd-ui-text); }
 .mgd-ui.mt-frame .mtadm .mtadm-nav a[aria-current]:not(.button):not(.mgd-ui-btn):not(.mgd-kit-catalog__button) { color: var(--mgd-ui-heading); }
 .mtadm-link { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; }
+/* Textlinks im Rahmen, sonst weiss auf weiss */
+.mgd-ui.mt-frame .mtadm a.mtadm-link:not(.button):not(.mgd-ui-btn):not(.mgd-kit-catalog__button) { color: var(--mgd-tools-link, var(--mgd-ui-accent-text)); }
 .mtadm.mtadm .mtadm-btn.mtadm-clear { margin-top: .5rem; }
 .mtadm .mt-cp { margin-top: .75rem; }
 .mtadm-savebar { position: sticky; bottom: 0; z-index: 5; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem; padding: .75rem 1rem; background: var(--card); border: 1px solid var(--line); border-radius: 10px; box-shadow: var(--mgd-ui-shadow-md); }
