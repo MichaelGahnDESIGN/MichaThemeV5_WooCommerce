@@ -138,9 +138,12 @@ final class ToolsView
         if (!\current_user_can('manage_options')) {
             return '';
         }
-        // Free-Karte immer, ohne Pro nur der Satz dazu
+        // Free-Karte immer, ohne Pro nur der Satz dazu. Theme aktiv = auf dessen Reiter zeigen
         if (!$l->enabled()) {
-            return self::wrap(ToolsTexts::LICENSE, $message, $free . '<section class="mgd-kit-section"><p>' . Text::e(ToolsTexts::LICENSE_OFF) . '</p></section>', ToolsTexts::LICENSE_INTRO);
+            $own = Tools::ownProNames();
+            $satz = $own === [] ? ToolsTexts::LICENSE_OFF : sprintf(\Mgd\MichaThemeV5\Kit\License\FreeLicenseTexts::OWN_PRO, implode(' und ', $own));
+
+            return self::wrap(ToolsTexts::LICENSE, $message, $free . '<section class="mgd-kit-section"><p>' . Text::e($satz) . '</p></section>', ToolsTexts::LICENSE_INTRO);
         }
         // Status-Karte zuerst (Kit 1.18), dann Schlüsselfeld
         $card = function_exists('wp_create_nonce') ? LicenseStatusCard::forClient($l, (string) \wp_create_nonce(LicenseStatusCard::AJAX)) : '';

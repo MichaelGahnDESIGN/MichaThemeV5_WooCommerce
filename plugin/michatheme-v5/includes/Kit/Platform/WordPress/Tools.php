@@ -99,7 +99,17 @@ final class Tools
             'install' => ($e['install'] ?? null) instanceof \Closure ? $e['install'] : null,
             'license' => ($e['license'] ?? false) === true,
             'pro' => $pro,
+            // Pro läuft über eigene Lizenzseite im Plugin (Themes)
+            'ownPro' => ($e['ownPro'] ?? false) === true,
         ];
+    }
+
+    /** @return list<string> aktive Plugins mit eigener Lizenzseite, ältere Kits melden das nicht */
+    public static function ownProNames(): array
+    {
+        $own = array_filter(self::entries(), static fn (array $e): bool => ($e['ownPro'] ?? false) === true && ($e['pro'] ?? []) === []);
+
+        return array_values(array_map(static fn (array $e): string => (string) $e['name'], $own));
     }
 
     /** @return array<string,array<string,mixed>> gültige Einträge, sortiert nach Name */

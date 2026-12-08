@@ -2,6 +2,11 @@
 
 Hier steht, was sich von Version zu Version geändert hat. Ältere Einträge bis 0.6.1 stammen aus der frühen Phase (Pre-Alpha).
 
+## [2.5.2] - 2026-12-07
+
+- Die Lizenz-Übersicht verweist jetzt richtig auf den Reiter „Lizenzen“, statt „keine Pro-Funktionen“ zu sagen.
+- Gemeinsamer MGD-Baukasten 1.22.7.
+
 ## [2.5.1] - 2026-12-03
 
 - Die Einstellungsseiten sehen jetzt aus wie bei allen MGD-Plugins: ein Kopf mit Logo, kurzer Erklärung, Hell-Dunkel-Schalter und „Jetzt prüfen“.
