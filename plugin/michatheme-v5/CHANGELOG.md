@@ -1,5 +1,10 @@
 # Änderungen am Plugin MichaThemeV5 (WooCommerce)
 
+## 2.5.2
+
+- Die Lizenz-Übersicht verweist jetzt richtig auf den Reiter „Lizenzen“, statt „keine Pro-Funktionen“ zu sagen.
+- Gemeinsamer MGD-Baukasten 1.22.7.
+
 ## 2.5.1
 
 - Die Einstellungsseiten sehen jetzt aus wie bei allen MGD-Plugins: ein Kopf mit Logo, kurzer Erklärung, Hell-Dunkel-Schalter und „Jetzt prüfen“.

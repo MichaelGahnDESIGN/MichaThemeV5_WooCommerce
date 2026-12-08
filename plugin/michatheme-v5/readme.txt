@@ -19,6 +19,10 @@ Datenschutz: Zur Lizenzprüfung gehen nur Lizenzcode und Domain an https://theme
 
 == Changelog ==
 
+= 2.5.2 =
+* Die Lizenz-Übersicht verweist jetzt richtig auf den Reiter „Lizenzen“.
+* Gemeinsamer MGD-Baukasten 1.22.7.
+
 = 2.5.1 =
 * Die Einstellungsseiten sehen jetzt aus wie bei allen MGD-Plugins: ein Kopf mit Logo, kurzer Erklärung, Hell-Dunkel-Schalter und „Jetzt prüfen“.
 * Im Modus „Einfach“ erklärt eine leere Gruppe jetzt, dass dort nur Einstellungen für Experten liegen.
