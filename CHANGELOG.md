@@ -2,6 +2,12 @@
 
 Hier steht, was sich von Version zu Version geändert hat. Ältere Einträge bis 0.6.1 stammen aus der frühen Phase (Pre-Alpha).
 
+## [2.5.3] - 2026-12-12
+
+- Neuer Kasten "MGD Tools" unter Dashboard > Aktualisierungen: nach MGD-Updates suchen (Plugins und Theme) und die Seite mit einem Klick im Lizenzsystem eintragen.
+- Der Kasten zeigt, ob die Domain bestätigt ist und welche privaten Produkte noch keine Freigabe haben.
+- Gemeinsamer MGD-Baukasten 1.23.0.
+
 ## [2.5.2] - 2026-12-07
 
 - Die Lizenz-Übersicht verweist jetzt richtig auf den Reiter „Lizenzen“, statt „keine Pro-Funktionen“ zu sagen.

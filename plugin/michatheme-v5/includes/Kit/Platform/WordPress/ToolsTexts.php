@@ -108,6 +108,8 @@ final class ToolsTexts
     public const ACC_PILL_CONNECTED = \Mgd\MichaThemeV5\Kit\Account\AccountTexts::PILL_CONNECTED;
     public const ACC_PILL_OPEN = \Mgd\MichaThemeV5\Kit\Account\AccountTexts::PILL_OPEN;
     public const ACC_PILL_NONE = \Mgd\MichaThemeV5\Kit\Account\AccountTexts::PILL_NONE;
+    public const ACC_NEED_KEY = \Mgd\MichaThemeV5\Kit\Account\AccountTexts::NEED_KEY;
+    public const ACC_PILL_WAIT = \Mgd\MichaThemeV5\Kit\Account\AccountTexts::PILL_WAIT;
     public const ACC_PILL_OFF = \Mgd\MichaThemeV5\Kit\Account\AccountTexts::PILL_OFF;
     public const ACC_LEAD_CONNECTED = \Mgd\MichaThemeV5\Kit\Account\AccountTexts::LEAD_CONNECTED;
     public const ACC_WAIT = \Mgd\MichaThemeV5\Kit\Account\AccountTexts::WAIT;

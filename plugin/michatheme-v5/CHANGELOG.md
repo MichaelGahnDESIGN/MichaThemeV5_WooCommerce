@@ -1,5 +1,10 @@
 # Änderungen am Plugin MichaThemeV5 (WooCommerce)
 
+## 2.5.3
+
+- Neuer Kasten "MGD Tools" unter Dashboard > Aktualisierungen: nach MGD-Updates suchen und die Seite mit einem Klick im Lizenzsystem eintragen.
+- Gemeinsamer MGD-Baukasten 1.23.0.
+
 ## 2.5.2
 
 - Die Lizenz-Übersicht verweist jetzt richtig auf den Reiter „Lizenzen“, statt „keine Pro-Funktionen“ zu sagen.

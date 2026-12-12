@@ -53,7 +53,7 @@ final class LicenseStatusCard
 
         return '<section class="mgd-kit-section" aria-labelledby="mgd-tools-h-licstate"><h2 id="mgd-tools-h-licstate">' . Text::e(ToolsTexts::LIC_CARD) . '</h2>'
             . '<table class="mgd-tools-table mgd-tools-licstate"><tbody>' . $rows . '</tbody></table>' . $copy . $buy
-            . ($per !== '' ? '<h3>' . Text::e(ToolsTexts::LIC_PER_PLUGIN) . '</h3><table class="mgd-tools-table"><tbody>' . $per . '</tbody></table>' : '')
+            . ($per !== '' ? '<h3>' . Text::e(ToolsTexts::LIC_PER_PLUGIN) . '</h3><table class="mgd-tools-table mgd-tools-per"><tbody>' . $per . '</tbody></table>' : '')
             . '</section>' . self::script();
     }
 
