@@ -87,6 +87,19 @@ Datenschutz: Für die Lizenzprüfung gehen nur Lizenzcode und Domain an https://
 
 Verträglichkeit: Das Plugin lädt Skripte und Stile nur auf seinen eigenen Admin-Seiten. Im Shop und in Seitenbaukästen wie Divi oder Elementor tut es nichts.
 
+## Theme aktualisieren: nur über das Plugin
+
+⚠️ Lade eine neue Version nicht von Hand als Theme hoch.
+
+So aktualisierst du richtig:
+
+1. Mache eine Sicherung.
+2. Aktualisiere zuerst das Plugin **MichaThemeV5**.
+3. Öffne **MGD Tools**, dann **MichaThemeV5**, dann den Reiter **Info**.
+4. Klicke bei **Theme einrichten** auf den Knopf zum Aktualisieren. Das Plugin findet deinen Theme-Ordner selbst.
+
+Die Datei `michatheme-v5-woocommerce-….zip` (nur das Theme, ohne Plugin) ist nur für eine **Neuinstallation** gedacht. Lädst du sie in einem Shop hoch, der das Theme schon hat, kann WordPress ein zweites Theme daneben anlegen.
+
 ## Favicon (ab Version 1.5.1)
 
 Das Favicon ist das kleine Bild im Browser-Tab.
