@@ -373,3 +373,40 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--mt-accent); wi
     :root[data-mt-surface="glass"][data-mt-sticky="1"] .site-header { box-shadow: var(--mt-shadow-sm); }
   }
 }
+
+/* Header 2.5.5 - gleiche Linie wie JTL: ruhiges Menue, grosse Suche, Warenkorb mit Betrag, Menue-Knopf am Handy */
+.mt-burger { display: none; border: 0; background: transparent; padding: 0; cursor: pointer; grid-area: burger; }
+.mt-burger .mt-icon + .mt-icon, .mt-burger[aria-expanded="true"] .mt-icon:first-child { display: none; }
+.mt-burger[aria-expanded="true"] .mt-icon + .mt-icon { display: block; }
+.mt-burger:active, .mt-icon-link:active, .mt-cart-link:active { background: var(--mt-border); }
+/* Menue: normal, aktiv fett, Hover = Flaeche statt Linie */
+.site-header .mt-menu { gap: .125rem; }
+.site-header .mt-menu > li > a { font-weight: 400; padding-inline: .75rem; border-bottom: 0; border-radius: var(--mt-r); transition: background-color .15s ease-out; }
+.site-header .mt-menu > li > a:hover { background: var(--mt-surface-2); color: var(--mt-text); }
+.site-header .mt-menu .current-menu-item > a, .site-header .mt-menu .current-menu-ancestor > a, .site-header .mt-menu .current_page_item > a, .site-header .mt-menu a[aria-current="page"] { color: var(--mt-text); font-weight: 700; }
+@media (min-width: 48rem) { :root:not([data-mt-header="centered"]) .site-header .mt-menu > li:first-child > a { margin-inline-start: -.75rem; } }
+/* Suche: 48px, weiche Flaeche */
+.site-header .mt-search, .site-header .mt-search__submit { min-height: 48px; height: 48px; }
+.site-header .mt-search input[type="search"] { min-height: 48px; background: var(--mt-surface-2); border-color: transparent; border-radius: calc(var(--mt-r) * 1.5); transition: border-color .15s ease-out, background-color .15s ease-out; }
+.site-header .mt-search input[type="search"]:focus { background: var(--mt-surface); border-color: var(--mt-border-strong); outline: var(--mt-focus-width, 2px) solid var(--mt-focus); outline-offset: 1px; }
+/* Warenkorb mit Betrag ab Laptop */
+.mt-cart-total { display: none; }
+@media (min-width: 64rem) {
+  .mt-cart-link--filled { gap: .5rem; padding-inline: .75rem; background: var(--mt-surface-2); margin-inline-start: .25rem; }
+  .mt-cart-link--filled:hover { background: var(--mt-border); }
+  .mt-cart-link--filled .mt-cart-total { display: inline; font-size: var(--mt-text-sm); font-weight: 700; font-variant-numeric: tabular-nums; }
+  .mt-cart-link--filled .mt-cart-count { right: auto; left: 26px; }
+}
+/* Handy: Knopf | Logo | Symbole, Suche volle Breite, Menue erst nach Tipp */
+@media (max-width: 47.99rem) {
+  .site-header__inner { grid-template-columns: auto minmax(0, 1fr) auto; grid-template-areas: "burger brand tools" "search search search" "nav nav nav"; column-gap: .25rem; padding-block: .375rem .625rem; }
+  .site-header__inner:has(.mt-burger) .site-header__brand { padding-inline-start: .25rem; }
+  .mt-burger { display: inline-flex; margin-inline-start: -.5rem; }
+  .site-header__brand { --mt-logo-height: 34px; }
+  .site-header__nav { display: none; }
+  .site-header__nav.is-open { display: block; margin-top: .25rem; padding-top: .25rem; }
+  .site-header__nav.is-open .mt-menu { flex-direction: column; gap: 0; }
+  .site-header__nav.is-open .mt-menu a { display: flex; min-height: 48px; margin: 0; padding-inline: .5rem; }
+  .site-header__nav.is-open .mt-menu .sub-menu { display: block; position: static; min-width: 0; padding: 0 0 0 1rem; border: 0; box-shadow: none; background: transparent; }
+  .site-header__nav.is-open .mt-menu .sub-menu a { padding-inline: .5rem; }
+}

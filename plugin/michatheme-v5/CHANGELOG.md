@@ -1,5 +1,9 @@
 # Änderungen am Plugin MichaThemeV5 (WooCommerce)
 
+## 2.5.5
+
+- Neuer Kopfbereich wie bei JTL: Am Handy gibt es jetzt einen Menü-Knopf, das Menü klappt erst nach einem Tipp auf. Die Suche ist größer, der Warenkorb zeigt den Betrag. Das Menü ist ruhiger: aktiver Punkt fett, beim Drüberfahren eine zarte Fläche statt Unterstrich.
+
 ## 2.5.4
 
 - Neues Design für MGD Tools: Das Menü hat jetzt Gruppen, die Lizenz-Seite ist übersichtlicher (Baukasten 1.24.0).

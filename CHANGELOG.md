@@ -2,6 +2,10 @@
 
 Hier steht, was sich von Version zu Version geändert hat. Ältere Einträge bis 0.6.1 stammen aus der frühen Phase (Pre-Alpha).
 
+## [2.5.5] - 2026-12-14
+
+- Neuer Kopfbereich wie bei JTL: Am Handy gibt es jetzt einen Menü-Knopf, das Menü klappt erst nach einem Tipp auf. Die Suche ist größer, der Warenkorb zeigt den Betrag. Das Menü ist ruhiger: aktiver Punkt fett, beim Drüberfahren eine zarte Fläche statt Unterstrich.
+
 ## [2.5.4] - 2026-12-13
 
 - Neues Design für MGD Tools: Das Menü hat jetzt Gruppen, die Lizenz-Seite ist übersichtlicher (Baukasten 1.24.0).

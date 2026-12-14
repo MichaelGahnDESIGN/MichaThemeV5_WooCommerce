@@ -12,8 +12,28 @@
       new MutationObserver(check).observe(list, { childList: true });
     }
   }
+  // Menue-Knopf am Handy: Menue auf/zu, Esc schliesst, Fokus zurueck auf den Knopf
+  function burger(btn) {
+    var nav = document.getElementById(btn.getAttribute('aria-controls'));
+    if (!nav) { return; }
+    var openLabel = btn.getAttribute('aria-label');
+    function set(open) {
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      btn.setAttribute('aria-label', open ? btn.getAttribute('data-label-close') : openLabel);
+      nav.classList.toggle('is-open', open);
+    }
+    btn.addEventListener('click', function () { set(btn.getAttribute('aria-expanded') !== 'true'); });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && btn.getAttribute('aria-expanded') === 'true') { set(false); btn.focus(); }
+    });
+    // beim Wechsel auf breit wieder zu, sonst bleibt is-open haengen
+    if (window.matchMedia) {
+      window.matchMedia('(min-width: 48rem)').addEventListener('change', function (m) { if (m.matches) { set(false); } });
+    }
+  }
   function init() {
     document.querySelectorAll('[data-mt-notify-item]').forEach(watchBell);
+    document.querySelectorAll('.mt-burger').forEach(burger);
   }
   if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', init); } else { init(); }
 

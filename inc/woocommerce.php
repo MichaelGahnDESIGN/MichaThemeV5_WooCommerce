@@ -37,8 +37,10 @@ function mt_cart_link_html(): string
         ? sprintf(esc_attr__('Warenkorb, %d Artikel', 'michathemev5'), $count)
         : esc_attr__('Warenkorb', 'michathemev5');
     $pill = $count > 0 ? '<span class="mt-cart-count" aria-hidden="true">' . ($count > 99 ? '99+' : (string) $count) . '</span>' : '';
+    // Betrag neben dem Symbol (nur breite Bildschirme, CSS)
+    $total = $count > 0 ? '<span class="mt-cart-total" aria-hidden="true">' . wp_kses_post(WC()->cart->get_cart_subtotal()) . '</span>' : '';
 
-    return '<a class="mt-cart-link" href="' . esc_url(wc_get_cart_url()) . '" aria-label="' . $label . '">' . mt_icon('bag') . $pill . '</a>';
+    return '<a class="mt-cart-link' . ($count > 0 ? ' mt-cart-link--filled' : '') . '" href="' . esc_url(wc_get_cart_url()) . '" aria-label="' . $label . '">' . mt_icon('bag') . $pill . $total . '</a>';
 }
 
 /** Zähler aktualisiert sich nach "In den Warenkorb" ohne Neuladen (Woo-Fragmente) */

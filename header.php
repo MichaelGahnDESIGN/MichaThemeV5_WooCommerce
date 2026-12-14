@@ -20,6 +20,9 @@ defined('ABSPATH') || exit;
 <?php endif; ?>
 <header class="site-header" role="banner">
     <div class="site-header__inner">
+        <?php if (has_nav_menu('primary')) : // Menue-Knopf nur am Handy, Logik in mt-woo.js ?>
+            <button type="button" class="mt-icon-link mt-burger" aria-controls="mt-nav" aria-expanded="false" aria-label="<?php esc_attr_e('Menü öffnen', 'michathemev5'); ?>" data-label-close="<?php esc_attr_e('Menü schließen', 'michathemev5'); ?>"><?php echo mt_icon('menu') . mt_icon('close'); // phpcs:ignore WordPress.Security.EscapeOutput -- feste SVG-Zeichenketten ?></button>
+        <?php endif; ?>
         <div class="site-header__brand"><?php mt_logo(); ?></div>
         <div class="site-header__search"><?php get_search_form(); ?></div>
         <div class="site-header__tools">
@@ -34,7 +37,7 @@ defined('ABSPATH') || exit;
                 <?php echo mt_cart_link_html(); // phpcs:ignore WordPress.Security.EscapeOutput -- in mt_cart_link_html escaped ?>
             <?php endif; ?>
         </div>
-        <nav class="site-header__nav" aria-label="Hauptmenü">
+        <nav class="site-header__nav" id="mt-nav" aria-label="Hauptmenü">
             <?php wp_nav_menu(['theme_location' => 'primary', 'container' => false, 'menu_class' => 'mt-menu', 'fallback_cb' => false]); ?>
         </nav>
     </div>
