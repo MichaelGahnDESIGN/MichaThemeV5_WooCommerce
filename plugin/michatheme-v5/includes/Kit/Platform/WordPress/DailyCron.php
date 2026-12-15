@@ -5,7 +5,8 @@ declare(strict_types=1);
 namespace Mgd\MichaThemeV5\Kit\Platform\WordPress;
 
 use Mgd\MichaThemeV5\Kit\Install\{CallbackStore, CurlTransport};
-use Mgd\MichaThemeV5\Kit\License\{DailyCheck, LicenseClient};
+use Mgd\MichaThemeV5\Kit\License\{DailyCheck, LicenseClient, LicenseTexts};
+use Mgd\MichaThemeV5\Kit\Support\Text;
 
 // Tagescheck per WP-Cron (Kit 1.25.0, kit-125-schnittstelle.md Abschnitt 3). Nur auf Wunsch des Plugins (opt-in)
 // Einmal je 24 Stunden mit Versatz 0-60 Min, dazu einmal nach Aktivierung/Update. Sendet nur Domain + Schlüssel
@@ -32,12 +33,22 @@ final class DailyCron
                 },
             );
             $check = new DailyCheck($license, $state, new CurlTransport('MGDKit/1.0 (' . $platform . ')'), $keys);
-            // Dateien verändert > Pro aus, Free bleibt
+            // Dateien verändert > nur warnen (Kit 1.29), Pro bleibt an
             $license->withIntegrity(static fn (): bool => $check->filesChanged());
             $hook = self::HOOK_PREFIX . str_replace('-', '_', $product);
             $dir = \dirname($pluginFile);
-            \add_action($hook, static function () use ($check, $sku, $version, $dir): void {
-                $check->run($sku, $version, $dir);
+            $name = self::name($pluginFile, $product);
+            \add_action($hook, static function () use ($check, $sku, $version, $dir, $name): void {
+                $r = $check->run($sku, $version, $dir);
+                if ($r['notify']) {
+                    self::mail($name, $version, $r['changed']);
+                }
+            });
+            // Hinweis in der Plugin-Liste unter dem Plugin, nur für Admins (kein Dauer-Banner)
+            \add_action('after_plugin_row_' . \plugin_basename($pluginFile), static function () use ($check, $name): void {
+                if ($check->filesChanged() && \current_user_can('manage_options')) {
+                    echo self::row($name);
+                }
             });
             if (!\wp_next_scheduled($hook)) {
                 \wp_schedule_event(time() + DailyCheck::jitter(), 'daily', $hook);
@@ -46,6 +57,53 @@ final class DailyCron
             return $check;
         } catch (\Throwable) {
             return null;
+        }
+    }
+
+    /** Zeile in der Plugin-Liste, testbar */
+    public static function row(string $name): string
+    {
+        return '<tr class="plugin-update-tr active mgd-kit-integrity"><td colspan="4" class="plugin-update colspanchange"><div class="notice inline notice-warning notice-alt"><p>'
+            . Text::e(sprintf(LicenseTexts::INTEGRITY_WARN, $name)) . '</p></div></td></tr>';
+    }
+
+    /**
+     * Mail an die Admin-Adresse der Website (wp_mail, bleibt beim Kunden). Gibt Betreff + Text zurück, testbar
+     * @param list<string> $changed
+     * @return array{to:string,subject:string,body:string}|null
+     */
+    public static function mail(string $name, string $version, array $changed, bool $send = true): ?array
+    {
+        try {
+            $to = (string) \get_option('admin_email', '');
+            if (!\is_email($to)) {
+                return null;
+            }
+            $site = (string) \wp_parse_url((string) \home_url(), PHP_URL_HOST);
+            $list = implode("\n", array_map(static fn (string $f): string => '- ' . $f, array_slice($changed, 0, 20)));
+            $m = [
+                'to' => $to,
+                'subject' => sprintf(LicenseTexts::INTEGRITY_MAIL_SUBJECT, $site, $name),
+                'body' => sprintf(LicenseTexts::INTEGRITY_MAIL_BODY, $name, $site, $version, $list),
+            ];
+            if ($send) {
+                \wp_mail($m['to'], $m['subject'], $m['body']);
+            }
+
+            return $m;
+        } catch (\Throwable) {
+            return null;
+        }
+    }
+
+    private static function name(string $pluginFile, string $product): string
+    {
+        try {
+            $n = \get_file_data($pluginFile, ['n' => 'Plugin Name'])['n'] ?? '';
+
+            return is_string($n) && $n !== '' ? $n : $product;
+        } catch (\Throwable) {
+            return $product;
         }
     }
 

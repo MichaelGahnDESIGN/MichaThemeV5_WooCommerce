@@ -3,7 +3,7 @@
 ## 2.5.7
 
 - MGD Tools: Unter „Weitere Plugins“ steht jetzt auch das Theme (Kategorie „Template“, Details im neuen Tab, nie ein Installieren-Knopf). Der Umschalter Automatisch / Hell / Dunkel zeigt Icons (halber Kreis, Sonne, Mond).
-- Neuer Baukasten 1.28.0: Pro-Plugins werden nur noch mit der passenden Lizenz freigeschaltet. Ein fehlgeschlagenes Update löscht beim Aufräumen keine Daten mehr.
+- Neuer Baukasten 1.29.1: Pro-Plugins werden nur noch mit der passenden Lizenz freigeschaltet. Ein fehlgeschlagenes Update löscht beim Aufräumen keine Daten mehr.
 
 ## 2.5.6
 
