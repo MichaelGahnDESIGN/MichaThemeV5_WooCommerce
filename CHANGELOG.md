@@ -2,6 +2,10 @@
 
 Hier steht, was sich von Version zu Version geändert hat. Ältere Einträge bis 0.6.1 stammen aus der frühen Phase (Pre-Alpha).
 
+## [2.5.15] - 2026-12-15
+
+- Inhaltsseiten und 404: ruhiges Lese-Layout mit Brotkrumen und großem Titel, Liste „Auf dieser Seite“ bei langen Texten, Blog mit Datum und Lesezeit, Fehlerseite mit Suche, Kategorien und beliebten Artikeln. Builder- und Woo-Seiten bleiben unverändert.
+
 ## [2.5.14] - 2026-12-15
 
 - Footer: Vertrauens-Hinweise als eine Zeile mit feinen Trennlinien und Haken, darunter ruhige Spalten (Shop, Service und Rechtliches) mit Links in Grau. Neue Einstellung „Zahlungsarten“: Namen mit Komma trennen, sie erscheinen als schlichte Schilder. Preis-Hinweis und Copyright in einer schmalen Zeile. Am Handy klappen die Gruppen per Plus/Minus auf.

@@ -3,7 +3,7 @@ Contributors: michaelgahndesign
 Requires at least: 6.4
 Tested up to: 7.1
 Requires PHP: 8.1
-Stable tag: 2.5.14
+Stable tag: 2.5.15
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -18,6 +18,9 @@ Die Aktiv-Meldung (höchstens einmal am Tag an theme.michael-gahn.de: Plugin, Ve
 Datenschutz: Zur Lizenzprüfung gehen nur Lizenzcode und Domain an https://theme.michael-gahn.de. Die Plugin-Empfehlungen werden nur im Admin geladen. Besucher Ihres Shops sind nicht betroffen.
 
 == Changelog ==
+
+= 2.5.15 =
+- Inhaltsseiten und 404: ruhiges Lese-Layout mit Brotkrumen und großem Titel, Liste „Auf dieser Seite“ bei langen Texten, Blog mit Datum und Lesezeit, Fehlerseite mit Suche, Kategorien und beliebten Artikeln. Builder- und Woo-Seiten bleiben unverändert.
 
 = 2.5.14 =
 - Footer: Vertrauens-Hinweise als eine Zeile mit feinen Trennlinien und Haken, darunter ruhige Spalten (Shop, Service und Rechtliches) mit Links in Grau. Neue Einstellung „Zahlungsarten“: Namen mit Komma trennen, sie erscheinen als schlichte Schilder. Preis-Hinweis und Copyright in einer schmalen Zeile. Am Handy klappen die Gruppen per Plus/Minus auf.

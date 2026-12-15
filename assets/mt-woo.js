@@ -83,3 +83,54 @@
     d.addEventListener('toggle', function () { if (!mq.matches && !d.open) { d.open = true; } });
   });
 })();
+
+// Lese-Layout: Tabellen wischbar, ab 4 Zwischenueberschriften die Liste "Auf dieser Seite" (laeuft beim Lesen mit)
+(function () {
+  'use strict';
+  var MIN = 4;
+  document.querySelectorAll('[data-mt-prose]').forEach(function (prose) {
+    prose.querySelectorAll('table').forEach(function (t) {
+      if (t.parentElement.classList.contains('mt-table-scroll')) { return; }
+      var w = document.createElement('div');
+      w.className = 'mt-table-scroll';
+      w.tabIndex = 0;
+      t.parentNode.insertBefore(w, t);
+      w.appendChild(t);
+    });
+    var hs = Array.prototype.filter.call(prose.querySelectorAll('h2'), function (h) { return h.textContent.trim() !== ''; });
+    var box = prose.closest('.mt-read');
+    if (hs.length < MIN || !box) { return; }
+    var nav = document.createElement('nav');
+    nav.className = 'mt-toc';
+    nav.setAttribute('aria-label', document.documentElement.lang.indexOf('de') === 0 ? 'Auf dieser Seite' : 'On this page');
+    var title = document.createElement('p');
+    title.className = 'mt-toc__title';
+    title.textContent = nav.getAttribute('aria-label');
+    var ul = document.createElement('ul');
+    var links = [];
+    hs.forEach(function (h, i) {
+      if (!h.id) { h.id = 'mt-abschnitt-' + (i + 1); }
+      var a = document.createElement('a');
+      a.href = '#' + h.id;
+      a.textContent = h.textContent.trim();
+      var li = document.createElement('li');
+      li.appendChild(a);
+      ul.appendChild(li);
+      links.push(a);
+    });
+    nav.appendChild(title);
+    nav.appendChild(ul);
+    box.appendChild(nav);
+    box.classList.add('mt-read--toc');
+    if (!('IntersectionObserver' in window)) { return; }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (!e.isIntersecting) { return; }
+        links.forEach(function (a) { a.removeAttribute('aria-current'); });
+        var on = links[hs.indexOf(e.target)];
+        if (on) { on.setAttribute('aria-current', 'true'); }
+      });
+    }, { rootMargin: '0px 0px -70% 0px' });
+    hs.forEach(function (h) { io.observe(h); });
+  });
+})();

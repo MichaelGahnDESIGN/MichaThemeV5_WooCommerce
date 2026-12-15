@@ -1,5 +1,9 @@
 # Änderungen am Plugin MichaThemeV5 (WooCommerce)
 
+## 2.5.15
+
+- Inhaltsseiten und 404: ruhiges Lese-Layout mit Brotkrumen und großem Titel, Liste „Auf dieser Seite“ bei langen Texten, Blog mit Datum und Lesezeit, Fehlerseite mit Suche, Kategorien und beliebten Artikeln. Builder- und Woo-Seiten bleiben unverändert.
+
 ## 2.5.14
 
 - Footer: Vertrauens-Hinweise als eine Zeile mit feinen Trennlinien und Haken, darunter ruhige Spalten (Shop, Service und Rechtliches) mit Links in Grau. Neue Einstellung „Zahlungsarten“: Namen mit Komma trennen, sie erscheinen als schlichte Schilder. Preis-Hinweis und Copyright in einer schmalen Zeile. Am Handy klappen die Gruppen per Plus/Minus auf.
