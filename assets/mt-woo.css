@@ -214,7 +214,10 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--mt-accent); wi
 /* Galerie - Vorschau als klare Kacheln (kein Grauschleier), aktives Bild mit Rahmen, Pfeile auf dem Bild, am Handy wischen */
 .woocommerce div.product div.images { position: relative; }
 .woocommerce div.product div.images .flex-viewport { border-radius: var(--mt-r-lg); }
-.woocommerce div.product div.images .flex-control-thumbs { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .625rem; margin: .75rem 0 0; padding: 0; }
+/* Vorschau immer eine Zeile, 5 sichtbar, Rest wischen - kein einsames Bild in Zeile 2 */
+.woocommerce div.product div.images .flex-control-thumbs { display: grid; grid-auto-flow: column; grid-auto-columns: calc((100% - 2.5rem) / 5); gap: .625rem; margin: .5rem 0 0; padding: 4px; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none; }
+.woocommerce div.product div.images .flex-control-thumbs::-webkit-scrollbar { display: none; }
+.woocommerce div.product div.images .flex-control-thumbs li { scroll-snap-align: start; }
 .woocommerce div.product div.images .flex-control-thumbs li { width: auto; float: none; margin: 0; padding: 0; }
 .woocommerce div.product div.images .flex-control-thumbs li img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: var(--mt-r); opacity: 1; outline: 1px solid var(--mt-border); outline-offset: -1px; cursor: pointer; transition: outline-color .15s ease-out, transform .15s ease-out; }
 .woocommerce div.product div.images .flex-control-thumbs li img:hover { outline-color: var(--mt-border-strong); transform: translateY(-1px); }

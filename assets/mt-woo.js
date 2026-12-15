@@ -54,4 +54,21 @@
     new ResizeObserver(setH).observe(gal);
     if (window.jQuery) { window.jQuery(gal).on('wc-product-gallery-after-init', setH); }
   }
+
+  // Vorschau-Zeile läuft mit, aktives Bild immer sichtbar (nur die Zeile scrollt, nicht die Seite)
+  if (gal && 'MutationObserver' in window) {
+    new MutationObserver(function (list) {
+      list.forEach(function (m) {
+        var img = m.target;
+        if (!img.classList || !img.classList.contains('flex-active')) { return; }
+        var row = img.closest('.flex-control-thumbs');
+        var li = img.parentElement;
+        if (!row || !li) { return; }
+        var l = li.offsetLeft - row.offsetLeft;
+        if (l < row.scrollLeft || l + li.offsetWidth > row.scrollLeft + row.clientWidth) {
+          row.scrollTo({ left: Math.max(0, l - (row.clientWidth - li.offsetWidth) / 2), behavior: 'smooth' });
+        }
+      });
+    }).observe(gal, { subtree: true, attributes: true, attributeFilter: ['class'] });
+  }
 })();
