@@ -716,3 +716,99 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--mt-accent); wi
 .mt-404 .mt-btn--ghost:hover { background: var(--mt-text); color: var(--mt-bg); }
 .mt-404__popular { margin-top: 3rem; text-align: left; }
 .mt-404__popular h2 { font-size: 1.25rem; margin: 0 0 1rem; }
+
+/* Kasse 2.5.16 - Schrittleiste, nummerierte Abschnitte, ruhige Auswahl-Zeilen, Summe auf ruhiger Flaeche. Nur Aussehen, Ablauf + Texte bleiben von Woo */
+.mt-kprog { display: flex; align-items: center; gap: .5rem; list-style: none; margin: 0 0 2rem; padding: 0; font-size: var(--mt-text-sm); counter-reset: none; }
+.mt-kprog__s { display: flex; align-items: center; gap: .5rem; color: var(--mt-text-muted); }
+.mt-kprog__s + .mt-kprog__s::before { content: ""; width: clamp(1.5rem, 6vw, 4rem); height: 1px; background: var(--mt-border-strong); margin-right: .25rem; }
+.mt-kprog__s a { display: inline-flex; align-items: center; gap: .5rem; color: inherit; text-decoration: none; min-height: 44px; }
+.mt-kprog__s a:hover .mt-kprog__t { text-decoration: underline; text-underline-offset: 3px; }
+.mt-kprog__n { display: inline-grid; place-items: center; width: 1.75rem; height: 1.75rem; border: 1px solid var(--mt-border-strong); border-radius: 999px; font-weight: 700; font-size: .8125rem; font-variant-numeric: tabular-nums; }
+.mt-kprog__s.is-now { color: var(--mt-text); font-weight: 700; }
+.mt-kprog__s.is-now .mt-kprog__n { background: var(--mt-text); border-color: var(--mt-text); color: var(--mt-bg); }
+.mt-kprog__s.is-done { color: var(--mt-text); }
+/* fertig = Haken statt Zahl */
+.mt-kprog__s.is-done .mt-kprog__n { font-size: 0; border-color: var(--mt-text); }
+.mt-kprog__s.is-done .mt-kprog__n::before { content: ""; width: .8rem; height: .8rem; background: currentColor; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http:%2F%2Fwww.w3.org%2F2000%2Fsvg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5L20 7'%2F%3E%3C%2Fsvg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http:%2F%2Fwww.w3.org%2F2000%2Fsvg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5L20 7'%2F%3E%3C%2Fsvg%3E") center / contain no-repeat; }
+@media (max-width: 600px) { .mt-kprog__s:not(.is-now) .mt-kprog__t { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; } }
+
+/* Abschnitte: Nummer im Kreis vor dem Titel, Linie dazwischen statt Kaesten */
+.wc-block-checkout__form { counter-reset: mtk; }
+.wc-block-checkout__form > .wc-block-components-checkout-step:not(.wc-block-checkout__order-notes) { counter-increment: mtk; padding-top: 1.5rem; border-top: 1px solid var(--mt-border); }
+.wc-block-checkout__form > .wc-block-components-checkout-step:first-child { padding-top: 0; border-top: 0; }
+.wc-block-checkout__form > .wc-block-components-checkout-step:not(.wc-block-checkout__order-notes) > .wc-block-components-checkout-step__heading .wc-block-components-checkout-step__title { display: flex; align-items: center; gap: .625rem; font-size: 1.25rem; font-weight: 700; }
+.wc-block-checkout__form > .wc-block-components-checkout-step:not(.wc-block-checkout__order-notes) > .wc-block-components-checkout-step__heading .wc-block-components-checkout-step__title::before { content: counter(mtk); display: inline-grid; place-items: center; flex: none; width: 1.75rem; height: 1.75rem; border-radius: 999px; background: var(--mt-text); color: var(--mt-bg); font-size: .8125rem; font-variant-numeric: tabular-nums; }
+.wc-block-components-checkout-step__description { color: var(--mt-text-muted); }
+
+/* Felder: 52px, weiche Flaeche, Fokus deutlich, Fehler mit Symbol + Text (nicht nur Farbe) */
+.wc-block-components-text-input input[type], .wc-block-components-combobox .wc-block-components-combobox-control input.components-combobox-control__input, .wc-blocks-components-select .wc-blocks-components-select__select, .wc-block-components-textarea { background-color: var(--mt-surface); color: var(--mt-text); border: 1px solid var(--mt-border-strong); border-radius: var(--mt-r); }
+.wc-block-components-text-input input[type]:focus, .wc-blocks-components-select .wc-blocks-components-select__select:focus, .wc-block-components-textarea:focus { border-color: var(--mt-text); box-shadow: 0 0 0 1px var(--mt-text); outline: 0; }
+.wc-block-components-text-input label, .wc-blocks-components-select .wc-blocks-components-select__label { color: var(--mt-text-muted); }
+.wc-block-components-text-input.has-error input[type], .wc-blocks-components-select.has-error .wc-blocks-components-select__select { border-color: var(--mt-danger); border-width: 2px; }
+.wc-block-components-validation-error { color: var(--mt-danger); font-weight: 700; }
+.wc-block-components-validation-error > p { display: flex; align-items: flex-start; gap: .35rem; }
+.wc-block-components-validation-error > p::before { content: "!"; display: inline-grid; place-items: center; flex: none; width: 1rem; height: 1rem; margin-top: .1rem; border-radius: 999px; background: var(--mt-danger); color: var(--mt-surface); font-size: .6875rem; line-height: 1; }
+.wc-block-components-address-form__address_2-toggle, .wc-block-components-checkout-step .wc-block-components-address-card__edit { color: var(--mt-text); text-decoration: underline; text-underline-offset: 3px; }
+
+/* Versand- und Zahlart: ruhige Zeilen, gewaehlte Zeile mit Rahmen in Textfarbe */
+.wc-block-checkout .wc-block-components-radio-control--highlight-checked, .wc-block-checkout .wc-block-components-radio-control-accordion-option, .wc-block-checkout .wc-block-components-radio-control__option { border-radius: var(--mt-r); }
+.wc-block-checkout .wc-block-components-radio-control--highlight-checked::after { display: none; }
+.wc-block-checkout .wc-block-components-radio-control--highlight-checked .wc-block-components-radio-control-accordion-option, .wc-block-checkout .wc-block-components-radio-control--highlight-checked > .wc-block-components-radio-control__option { margin-bottom: .5rem; border: 1px solid var(--mt-border); box-shadow: none; background: var(--mt-surface); }
+.wc-block-checkout .wc-block-components-radio-control--highlight-checked .wc-block-components-radio-control-accordion-option--checked-option-highlighted, .wc-block-checkout .wc-block-components-radio-control--highlight-checked > .wc-block-components-radio-control__option--checked-option-highlighted { border-color: var(--mt-text); box-shadow: inset 0 0 0 1px var(--mt-text); }
+.wc-block-checkout .wc-block-components-radio-control__option::after, .wc-block-checkout .wc-block-components-radio-control-accordion-option::after { display: none; }
+.wc-block-components-radio-control .wc-block-components-radio-control__input { border-color: var(--mt-border-strong); background: var(--mt-surface); }
+.wc-block-components-radio-control .wc-block-components-radio-control__input:checked { border-color: var(--mt-text); }
+.wc-block-components-radio-control .wc-block-components-radio-control__input:checked::before { background: var(--mt-text); }
+.wc-block-components-radio-control__label, .wc-block-components-radio-control__secondary-label { color: var(--mt-text); font-weight: 700; }
+.wc-block-components-radio-control__description, .wc-block-components-radio-control__secondary-description { color: var(--mt-text-muted); }
+.wc-block-components-radio-control-accordion-content { color: var(--mt-text-muted); }
+/* Kein-Zahlart-Hinweis und Express-Bereich ruhig */
+.wc-block-checkout .wc-block-components-express-payment--checkout { border-color: var(--mt-border); border-radius: var(--mt-r-lg); }
+
+/* Haekchen (AGB, Newsletter, Rechnungsadresse) - 20px, Haken in Textfarbe */
+.wc-block-components-checkbox .wc-block-components-checkbox__input[type="checkbox"] { width: 1.25rem; height: 1.25rem; min-height: 0; border: 1px solid var(--mt-border-strong); border-radius: 4px; background: var(--mt-surface); }
+.wc-block-components-checkbox .wc-block-components-checkbox__input[type="checkbox"]:checked { background: var(--mt-text); border-color: var(--mt-text); }
+.wc-block-components-checkbox .wc-block-components-checkbox__mark { fill: var(--mt-bg); }
+.wc-block-components-checkbox .wc-block-components-checkbox__input[type="checkbox"]:focus { outline: var(--mt-focus-width) solid var(--mt-focus); outline-offset: 2px; }
+.wc-block-checkout__terms { color: var(--mt-text-muted); font-size: var(--mt-text-sm); }
+.wc-block-checkout__terms a { color: var(--mt-text); text-decoration: underline; text-underline-offset: 3px; }
+.wc-block-checkout__terms.wc-block-checkout__terms--with-separator { border-top: 1px solid var(--mt-border); }
+
+/* Bestellen-Knopf: in Textfarbe, rund, volle Breite. Text bleibt "Zahlungspflichtig bestellen" von Woo */
+.wc-block-checkout .wc-block-checkout__actions .wc-block-components-checkout-place-order-button.wc-block-components-button { min-height: 56px; border: 1px solid var(--mt-text); border-radius: 999px; background: var(--mt-text); color: var(--mt-bg); font-size: 1.0625rem; }
+.wc-block-checkout .wc-block-checkout__actions .wc-block-components-checkout-place-order-button.wc-block-components-button:hover, .wc-block-checkout .wc-block-checkout__actions .wc-block-components-checkout-place-order-button.wc-block-components-button:focus-visible { border-color: var(--mt-text); background: color-mix(in srgb, var(--mt-text) 85%, var(--mt-bg)); color: var(--mt-bg); }
+.wc-block-checkout__actions .wc-block-components-checkout-return-to-cart-button { color: var(--mt-text-muted); }
+.wc-block-checkout__actions .wc-block-components-checkout-return-to-cart-button:hover { color: var(--mt-text); }
+
+/* Bestelluebersicht rechts: ruhige Flaeche, bleibt beim Scrollen stehen */
+.wc-block-checkout .wc-block-checkout__sidebar { padding: 1.25rem; border-radius: var(--mt-r-lg); background: var(--mt-surface-2); }
+@media (min-width: 782px) { .wc-block-checkout.is-large .wc-block-checkout__sidebar.is-sticky { top: calc(var(--wp-admin--admin-bar--height, 0px) + 8.5rem); } }
+.wc-block-checkout .wc-block-components-order-summary, .wc-block-checkout .wc-block-components-totals-wrapper, .wc-block-checkout .wc-block-checkout__sidebar .wc-block-components-panel { border-color: var(--mt-border); }
+.wc-block-checkout .wc-block-components-order-summary-item__image img { border-radius: var(--mt-r); }
+.wc-block-checkout .wc-block-components-order-summary-item__quantity { border: 0; background: var(--mt-text); color: var(--mt-bg); box-shadow: none; font-weight: 700; }
+.wc-block-checkout .wc-block-components-order-summary-item__quantity span { color: inherit; }
+.wc-block-checkout .wc-block-components-totals-footer-item .wc-block-components-totals-item__label, .wc-block-checkout .wc-block-components-totals-footer-item .wc-block-components-totals-item__value { font-size: 1.25rem; font-weight: 700; }
+.wc-block-checkout .wc-block-components-totals-item__value { font-variant-numeric: tabular-nums; }
+/* Handy: Uebersicht oben eingeklappt (Woo-Leiste) ruhig */
+.wc-block-checkout .checkout-order-summary-block-fill-wrapper, .wc-block-components-checkout-order-summary__title { color: var(--mt-text); }
+.wc-block-components-checkout-order-summary__title { border-color: var(--mt-border); }
+@media (max-width: 781px) {
+  .wc-block-checkout .wc-block-checkout__sidebar { padding: 0; background: none; }
+  .wc-block-checkout .wp-block-woocommerce-checkout-order-summary-block { padding: 0 1rem; border: 1px solid var(--mt-border); border-radius: var(--mt-r-lg); background: var(--mt-surface-2); }
+}
+
+/* Bestaetigung (klassisch): Eckdaten als ruhige Zeile */
+.woocommerce-order .woocommerce-thankyou-order-received { font-size: 1.25rem; font-weight: 700; }
+.woocommerce-order ul.woocommerce-order-overview { display: flex; flex-wrap: wrap; gap: .5rem 2rem; margin: 1rem 0 2rem; padding: 1rem 1.25rem; list-style: none; border-radius: var(--mt-r-lg); background: var(--mt-surface-2); }
+.woocommerce-order ul.woocommerce-order-overview li { margin: 0; padding: 0; border: 0; color: var(--mt-text-muted); font-size: var(--mt-text-sm); text-transform: none; }
+.woocommerce-order ul.woocommerce-order-overview li strong { display: block; color: var(--mt-text); font-size: var(--mt-text-md); }
+
+/* Klassische Kasse (Shortcode): Summe rechts auf ruhiger Flaeche, Zahlarten als Zeilen */
+.woocommerce-checkout #order_review { padding: 1.25rem; border-radius: var(--mt-r-lg); background: var(--mt-surface-2); }
+.woocommerce-checkout #payment { background: none; border-radius: 0; }
+.woocommerce-checkout #payment ul.payment_methods { padding: 0; border: 0; }
+.woocommerce-checkout #payment ul.payment_methods li { margin-bottom: .5rem; padding: .875rem 1rem; border: 1px solid var(--mt-border); border-radius: var(--mt-r); background: var(--mt-surface); list-style: none; }
+.woocommerce-checkout #payment ul.payment_methods li:has(input:checked) { border-color: var(--mt-text); box-shadow: inset 0 0 0 1px var(--mt-text); }
+.woocommerce-checkout #payment div.payment_box { background: none; color: var(--mt-text-muted); padding: .5rem 0 0; margin: 0; }
+.woocommerce-checkout #payment div.payment_box::before { display: none; }
+.woocommerce-checkout #payment #place_order { width: 100%; min-height: 56px; border-radius: 999px; background: var(--mt-text); border-color: var(--mt-text); color: var(--mt-bg); }

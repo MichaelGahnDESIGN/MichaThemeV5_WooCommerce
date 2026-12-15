@@ -1,5 +1,9 @@
 # Änderungen am Plugin MichaThemeV5 (WooCommerce)
 
+## 2.5.16
+
+- Kasse: Schrittleiste Warenkorb, Kasse, Bestätigung über der Kasse, nummerierte Abschnitte mit feinen Linien, große ruhige Felder mit deutlichen Fehlern am Feld, Versand- und Zahlarten als ruhige Zeilen, Bestellübersicht auf ruhiger Fläche, die beim Scrollen stehen bleibt. Der Bestell-Knopf ist rund in Textfarbe. Ablauf, Pflichtangaben, Knopftext „Zahlungspflichtig bestellen“ und die Häkchen bleiben unverändert.
+
 ## 2.5.15
 
 - Inhaltsseiten und 404: ruhiges Lese-Layout mit Brotkrumen und großem Titel, Liste „Auf dieser Seite“ bei langen Texten, Blog mit Datum und Lesezeit, Fehlerseite mit Suche, Kategorien und beliebten Artikeln. Builder- und Woo-Seiten bleiben unverändert.
