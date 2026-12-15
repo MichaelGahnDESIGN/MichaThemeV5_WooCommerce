@@ -211,11 +211,37 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--mt-accent); wi
 .woocommerce div.product .product_title { font-size: var(--mt-text-2xl); letter-spacing: -.02em; line-height: 1.15; margin: 0 0 .5rem; }
 @media (min-width: 48rem) { .woocommerce div.product .product_title { font-size: var(--mt-text-3xl); } }
 .woocommerce div.product div.images img { border-radius: var(--mt-r-lg); outline: 1px solid var(--mt-photo-edge); outline-offset: -1px; }
-.woocommerce div.product div.images .flex-control-thumbs li img { border-radius: var(--mt-r); opacity: .6; transition: opacity .15s ease-out; }
-.woocommerce div.product div.images .flex-control-thumbs li img:hover, .woocommerce div.product div.images .flex-control-thumbs li img.flex-active { opacity: 1; }
-.woocommerce div.product div.images .woocommerce-product-gallery__trigger { background: var(--mt-surface); border: 1px solid var(--mt-border); }
+/* Galerie - Vorschau als klare Kacheln (kein Grauschleier), aktives Bild mit Rahmen, Pfeile auf dem Bild, am Handy wischen */
+.woocommerce div.product div.images { position: relative; }
+.woocommerce div.product div.images .flex-viewport { border-radius: var(--mt-r-lg); }
+.woocommerce div.product div.images .flex-control-thumbs { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .625rem; margin: .75rem 0 0; padding: 0; }
+.woocommerce div.product div.images .flex-control-thumbs li { width: auto; float: none; margin: 0; padding: 0; }
+.woocommerce div.product div.images .flex-control-thumbs li img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: var(--mt-r); opacity: 1; outline: 1px solid var(--mt-border); outline-offset: -1px; cursor: pointer; transition: outline-color .15s ease-out, transform .15s ease-out; }
+.woocommerce div.product div.images .flex-control-thumbs li img:hover { outline-color: var(--mt-border-strong); transform: translateY(-1px); }
+.woocommerce div.product div.images .flex-control-thumbs li img.flex-active { outline: 2px solid var(--mt-text); outline-offset: 2px; transform: none; }
+/* Pfeile: runde Knöpfe, erscheinen beim Drüberfahren, mit Tastatur immer sichtbar */
+.woocommerce div.product div.images .flex-direction-nav { position: absolute; inset: 0 0 auto; height: var(--mt-gallery-h, auto); aspect-ratio: 1; margin: 0; padding: 0; list-style: none; pointer-events: none; }
+.woocommerce div.product div.images .flex-direction-nav a { position: absolute; z-index: 9; top: 50%; display: flex; pointer-events: auto; align-items: center; justify-content: center; width: 44px; height: 44px; margin-top: -22px; border-radius: 999px; background: color-mix(in srgb, var(--mt-surface) 86%, transparent); border: 1px solid var(--mt-border); box-shadow: var(--mt-shadow-md); color: var(--mt-text); font-size: 0; text-decoration: none; opacity: 0; transition: opacity .15s ease-out, transform .15s ease-out; -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+.woocommerce div.product div.images .flex-direction-nav a::before { content: ""; width: 10px; height: 10px; border: solid currentColor; border-width: 0 0 2px 2px; transform: translateX(2px) rotate(45deg); }
+.woocommerce div.product div.images .flex-direction-nav .flex-prev { left: .75rem; }
+.woocommerce div.product div.images .flex-direction-nav .flex-next { right: .75rem; }
+.woocommerce div.product div.images .flex-direction-nav .flex-next::before { transform: translateX(-2px) rotate(-135deg); }
+.woocommerce div.product div.images:hover .flex-direction-nav a, .woocommerce div.product div.images .flex-direction-nav a:focus-visible { opacity: 1; }
+.woocommerce div.product div.images .flex-direction-nav a:hover { transform: scale(1.06); }
+.woocommerce div.product div.images .flex-direction-nav a.flex-disabled { visibility: hidden; }
+@media (hover: none) { .woocommerce div.product div.images .flex-direction-nav a { opacity: 1; } }
+/* Lupe: gleicher Stil wie die Pfeile */
+.woocommerce div.product div.images .woocommerce-product-gallery__trigger { top: .75rem; right: .75rem; width: 44px; height: 44px; border-radius: 999px; background: color-mix(in srgb, var(--mt-surface) 86%, transparent); border: 1px solid var(--mt-border); box-shadow: var(--mt-shadow-md); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); transition: transform .15s ease-out; }
+.woocommerce div.product div.images .woocommerce-product-gallery__trigger:hover { transform: scale(1.06); }
 .woocommerce div.product div.images .woocommerce-product-gallery__trigger::before { border-color: var(--mt-text); }
 .woocommerce div.product div.images .woocommerce-product-gallery__trigger::after { background: var(--mt-text); }
+/* Handy: Vorschau als wischbare Reihe */
+@media (max-width: 47.99rem) {
+  .woocommerce div.product div.images .flex-control-thumbs { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding: 4px; margin-top: .5rem; }
+  .woocommerce div.product div.images .flex-control-thumbs::-webkit-scrollbar { display: none; }
+  .woocommerce div.product div.images .flex-control-thumbs li { flex: 0 0 4.25rem; scroll-snap-align: start; }
+}
+@media (prefers-reduced-motion: reduce) { .woocommerce div.product div.images .flex-direction-nav a, .woocommerce div.product div.images .flex-control-thumbs li img, .woocommerce div.product div.images .woocommerce-product-gallery__trigger { transition: none; } }
 .woocommerce div.product div.images .woocommerce-product-gallery__image--placeholder { border-color: var(--mt-border); }
 :root[data-mt-detail="sticky"] .woocommerce div.product div.summary { position: sticky; top: 5rem; align-self: flex-start; }
 :root[data-mt-detail="stacked"] .woocommerce div.product div.images, :root[data-mt-detail="stacked"] .woocommerce div.product div.summary { float: none; width: 100%; }

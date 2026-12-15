@@ -8,6 +8,16 @@ add_action('after_setup_theme', function (): void {
     add_theme_support('wc-product-gallery-slider');
 });
 
+// Galerie: Pfeile auf dem Hauptbild, weicher Wechsel. Text bleibt für Screenreader, CSS zeigt nur den Pfeil
+add_filter('woocommerce_single_product_carousel_options', function (array $o): array {
+    return array_merge($o, [
+        'directionNav'   => true,
+        'prevText'       => __('Vorheriges Bild', 'michathemev5'),
+        'nextText'       => __('Nächstes Bild', 'michathemev5'),
+        'animationSpeed' => 320,
+    ]);
+});
+
 /** Pflichtangabe neben dem Preis (PAngV): Hinweistext, optional mit Link auf eine Seite "versandkosten". */
 add_filter('woocommerce_get_price_html', function ($html, $product) {
     if ($html === '' || is_admin() || mt_legal_plugin_active()) {

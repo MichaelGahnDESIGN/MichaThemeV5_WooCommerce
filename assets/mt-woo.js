@@ -43,4 +43,15 @@
       document.dispatchEvent(new Event('mt:favs-sync'));
     });
   }
+
+  // Galerie: Pfeile mittig aufs Hauptbild, auch bei nicht quadratischen Bildern
+  var gal = document.querySelector('.woocommerce-product-gallery');
+  if (gal && 'ResizeObserver' in window) {
+    var setH = function () {
+      var vp = gal.querySelector('.flex-viewport');
+      if (vp) { gal.style.setProperty('--mt-gallery-h', vp.offsetHeight + 'px'); }
+    };
+    new ResizeObserver(setH).observe(gal);
+    if (window.jQuery) { window.jQuery(gal).on('wc-product-gallery-after-init', setH); }
+  }
 })();
