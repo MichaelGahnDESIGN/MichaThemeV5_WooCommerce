@@ -3,7 +3,7 @@ Contributors: michaelgahndesign
 Requires at least: 6.4
 Tested up to: 7.1
 Requires PHP: 8.1
-Stable tag: 2.5.12
+Stable tag: 2.5.13
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -18,6 +18,9 @@ Die Aktiv-Meldung (höchstens einmal am Tag an theme.michael-gahn.de: Plugin, Ve
 Datenschutz: Zur Lizenzprüfung gehen nur Lizenzcode und Domain an https://theme.michael-gahn.de. Die Plugin-Empfehlungen werden nur im Admin geladen. Besucher Ihres Shops sind nicht betroffen.
 
 == Changelog ==
+
+= 2.5.13 =
+- Konto und Login: Anmelden ohne Kasten mit großen Feldern, „Anmelden“ in Textfarbe über die ganze Breite, Augen-Knopf zum Passwort sichtbar in hell und dunkel, Registrieren auf ruhiger Fläche daneben. Kontoliste ohne roten Streifen, aktiver Bereich mit zarter Fläche. Bestellungen als ruhige Zeilen, Adressen auf ruhiger Fläche. Am Handy Kontobereiche als wischbare Pillen. Anmeldung und Registrierung bleiben unverändert.
 
 = 2.5.12 =
 - Warenkorb: Artikel als ruhige Zeilen, runde Mengenwahl und runder Entfernen-Knopf, Summe auf ruhiger Fläche (bleibt beim Scrollen stehen), „Weiter zur Kasse“ in Textfarbe, Gewährleistungs-Hinweis ohne Streifen links, leerer Warenkorb als ruhiger Kasten mit Knopf zum Shop. Klassischer Warenkorb: fester Kassen-Streifen am Handy. Preise, Steuern und Kasse bleiben unverändert.

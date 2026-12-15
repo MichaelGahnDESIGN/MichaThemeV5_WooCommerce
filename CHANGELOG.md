@@ -2,6 +2,10 @@
 
 Hier steht, was sich von Version zu Version geändert hat. Ältere Einträge bis 0.6.1 stammen aus der frühen Phase (Pre-Alpha).
 
+## [2.5.13] - 2026-12-15
+
+- Konto und Login: Anmelden ohne Kasten mit großen Feldern, „Anmelden“ in Textfarbe über die ganze Breite, Augen-Knopf zum Passwort sichtbar in hell und dunkel, Registrieren auf ruhiger Fläche daneben. Kontoliste ohne roten Streifen, aktiver Bereich mit zarter Fläche. Bestellungen als ruhige Zeilen, Adressen auf ruhiger Fläche. Am Handy Kontobereiche als wischbare Pillen. Anmeldung und Registrierung bleiben unverändert.
+
 ## [2.5.12] - 2026-12-15
 
 - Warenkorb: Artikel als ruhige Zeilen, runde Mengenwahl und runder Entfernen-Knopf, Summe auf ruhiger Fläche (bleibt beim Scrollen stehen), „Weiter zur Kasse“ in Textfarbe, Gewährleistungs-Hinweis ohne Streifen links, leerer Warenkorb als ruhiger Kasten mit Knopf zum Shop. Klassischer Warenkorb: fester Kassen-Streifen am Handy. Preise, Steuern und Kasse bleiben unverändert.

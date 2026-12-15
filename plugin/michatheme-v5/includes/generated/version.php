@@ -2,4 +2,4 @@
 defined('ABSPATH') || exit;
 /** AUTOMATISCH ERZEUGT (php bin/build-plugin.php). Nicht von Hand ändern. */
 
-return ['version' => '2.5.12', 'edition' => 'free', 'platform' => 'woocommerce'];
+return ['version' => '2.5.13', 'edition' => 'free', 'platform' => 'woocommerce'];

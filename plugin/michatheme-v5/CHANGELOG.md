@@ -1,5 +1,9 @@
 # Änderungen am Plugin MichaThemeV5 (WooCommerce)
 
+## 2.5.13
+
+- Konto und Login: Anmelden ohne Kasten mit großen Feldern, „Anmelden“ in Textfarbe über die ganze Breite, Augen-Knopf zum Passwort sichtbar in hell und dunkel, Registrieren auf ruhiger Fläche daneben. Kontoliste ohne roten Streifen, aktiver Bereich mit zarter Fläche. Bestellungen als ruhige Zeilen, Adressen auf ruhiger Fläche. Am Handy Kontobereiche als wischbare Pillen. Anmeldung und Registrierung bleiben unverändert.
+
 ## 2.5.12
 
 - Warenkorb: Artikel als ruhige Zeilen, runde Mengenwahl und runder Entfernen-Knopf, Summe auf ruhiger Fläche (bleibt beim Scrollen stehen), „Weiter zur Kasse“ in Textfarbe, Gewährleistungs-Hinweis ohne Streifen links, leerer Warenkorb als ruhiger Kasten mit Knopf zum Shop. Klassischer Warenkorb: fester Kassen-Streifen am Handy. Preise, Steuern und Kasse bleiben unverändert.
