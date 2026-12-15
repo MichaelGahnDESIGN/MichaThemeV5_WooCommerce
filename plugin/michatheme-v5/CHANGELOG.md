@@ -1,5 +1,9 @@
 # Änderungen am Plugin MichaThemeV5 (WooCommerce)
 
+## 2.5.11
+
+- Kategorieseite: Kopf mit Pfad, großem Titel und Artikelanzahl, Unterkategorien als wischbare Pillen, Anzahl und Sortierung in einer Zeile, runde Seitenzahlen (aktuelle Seite in Textfarbe), leerer Zustand als ruhiger Kasten.
+
 ## 2.5.10
 
 - Produktgalerie: Die Vorschaubilder stehen immer in einer Zeile (wischbar), kein einzelnes Bild mehr in Zeile 2. Die Zeile läuft beim Blättern zum aktiven Bild mit.

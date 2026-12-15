@@ -2,6 +2,10 @@
 
 Hier steht, was sich von Version zu Version geändert hat. Ältere Einträge bis 0.6.1 stammen aus der frühen Phase (Pre-Alpha).
 
+## [2.5.11] - 2026-12-15
+
+- Kategorieseite: Kopf mit Pfad, großem Titel und Artikelanzahl, Unterkategorien als wischbare Pillen, Anzahl und Sortierung in einer Zeile, runde Seitenzahlen (aktuelle Seite in Textfarbe), leerer Zustand als ruhiger Kasten.
+
 ## [2.5.10] - 2026-12-15
 
 - Produktgalerie: Die Vorschaubilder stehen immer in einer Zeile (wischbar), kein einzelnes Bild mehr in Zeile 2. Die Zeile läuft beim Blättern zum aktiven Bild mit.

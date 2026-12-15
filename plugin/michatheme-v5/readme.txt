@@ -3,7 +3,7 @@ Contributors: michaelgahndesign
 Requires at least: 6.4
 Tested up to: 7.1
 Requires PHP: 8.1
-Stable tag: 2.5.10
+Stable tag: 2.5.11
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -18,6 +18,9 @@ Die Aktiv-Meldung (höchstens einmal am Tag an theme.michael-gahn.de: Plugin, Ve
 Datenschutz: Zur Lizenzprüfung gehen nur Lizenzcode und Domain an https://theme.michael-gahn.de. Die Plugin-Empfehlungen werden nur im Admin geladen. Besucher Ihres Shops sind nicht betroffen.
 
 == Changelog ==
+
+= 2.5.11 =
+- Kategorieseite: Kopf mit Pfad, großem Titel und Artikelanzahl, Unterkategorien als wischbare Pillen, Anzahl und Sortierung in einer Zeile, runde Seitenzahlen (aktuelle Seite in Textfarbe), leerer Zustand als ruhiger Kasten.
 
 = 2.5.10 =
 - Produktgalerie: Die Vorschaubilder stehen immer in einer Zeile (wischbar), kein einzelnes Bild mehr in Zeile 2. Die Zeile läuft beim Blättern zum aktiven Bild mit.
