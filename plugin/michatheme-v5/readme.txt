@@ -3,7 +3,7 @@ Contributors: michaelgahndesign
 Requires at least: 6.4
 Tested up to: 7.1
 Requires PHP: 8.1
-Stable tag: 2.5.13
+Stable tag: 2.5.14
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -18,6 +18,9 @@ Die Aktiv-Meldung (höchstens einmal am Tag an theme.michael-gahn.de: Plugin, Ve
 Datenschutz: Zur Lizenzprüfung gehen nur Lizenzcode und Domain an https://theme.michael-gahn.de. Die Plugin-Empfehlungen werden nur im Admin geladen. Besucher Ihres Shops sind nicht betroffen.
 
 == Changelog ==
+
+= 2.5.14 =
+- Footer: Vertrauens-Hinweise als eine Zeile mit feinen Trennlinien und Haken, darunter ruhige Spalten (Shop, Service und Rechtliches) mit Links in Grau. Neue Einstellung „Zahlungsarten“: Namen mit Komma trennen, sie erscheinen als schlichte Schilder. Preis-Hinweis und Copyright in einer schmalen Zeile. Am Handy klappen die Gruppen per Plus/Minus auf.
 
 = 2.5.13 =
 - Konto und Login: Anmelden ohne Kasten mit großen Feldern, „Anmelden“ in Textfarbe über die ganze Breite, Augen-Knopf zum Passwort sichtbar in hell und dunkel, Registrieren auf ruhiger Fläche daneben. Kontoliste ohne roten Streifen, aktiver Bereich mit zarter Fläche. Bestellungen als ruhige Zeilen, Adressen auf ruhiger Fläche. Am Handy Kontobereiche als wischbare Pillen. Anmeldung und Registrierung bleiben unverändert.

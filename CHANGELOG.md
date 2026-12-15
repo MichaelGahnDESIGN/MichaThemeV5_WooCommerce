@@ -2,6 +2,10 @@
 
 Hier steht, was sich von Version zu Version geändert hat. Ältere Einträge bis 0.6.1 stammen aus der frühen Phase (Pre-Alpha).
 
+## [2.5.14] - 2026-12-15
+
+- Footer: Vertrauens-Hinweise als eine Zeile mit feinen Trennlinien und Haken, darunter ruhige Spalten (Shop, Service und Rechtliches) mit Links in Grau. Neue Einstellung „Zahlungsarten“: Namen mit Komma trennen, sie erscheinen als schlichte Schilder. Preis-Hinweis und Copyright in einer schmalen Zeile. Am Handy klappen die Gruppen per Plus/Minus auf.
+
 ## [2.5.13] - 2026-12-15
 
 - Konto und Login: Anmelden ohne Kasten mit großen Feldern, „Anmelden“ in Textfarbe über die ganze Breite, Augen-Knopf zum Passwort sichtbar in hell und dunkel, Registrieren auf ruhiger Fläche daneben. Kontoliste ohne roten Streifen, aktiver Bereich mit zarter Fläche. Bestellungen als ruhige Zeilen, Adressen auf ruhiger Fläche. Am Handy Kontobereiche als wischbare Pillen. Anmeldung und Registrierung bleiben unverändert.

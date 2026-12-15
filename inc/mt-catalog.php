@@ -2,7 +2,7 @@
 /** AUTOMATISCH ERZEUGT aus themes/core/options.json (php bin/build-themes.php). Nicht von Hand ändern. */
 
 return [
-    'version' => '2.5.13',
+    'version' => '2.5.14',
     'groups' => [
         'colors' => [
             'label' => 'Farben',
@@ -390,6 +390,15 @@ return [
             'label' => 'Zahlungsarten im Footer zeigen',
             'help' => '',
             'default' => true,
+        ],
+        'footer_payment_list' => [
+            'key' => 'mt-footer-payment-list',
+            'group' => 'footer',
+            'type' => 'text',
+            'mode' => 'simple',
+            'label' => 'Zahlungsarten',
+            'help' => 'Namen mit Komma trennen, z. B. PayPal, Visa, Klarna. Erscheinen als schlichte Schilder im Footer. Leer = ausgeblendet.',
+            'default' => '',
         ],
         'footer_trust' => [
             'key' => 'mt-footer-trust',

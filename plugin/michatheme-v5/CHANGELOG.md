@@ -1,5 +1,9 @@
 # Änderungen am Plugin MichaThemeV5 (WooCommerce)
 
+## 2.5.14
+
+- Footer: Vertrauens-Hinweise als eine Zeile mit feinen Trennlinien und Haken, darunter ruhige Spalten (Shop, Service und Rechtliches) mit Links in Grau. Neue Einstellung „Zahlungsarten“: Namen mit Komma trennen, sie erscheinen als schlichte Schilder. Preis-Hinweis und Copyright in einer schmalen Zeile. Am Handy klappen die Gruppen per Plus/Minus auf.
+
 ## 2.5.13
 
 - Konto und Login: Anmelden ohne Kasten mit großen Feldern, „Anmelden“ in Textfarbe über die ganze Breite, Augen-Knopf zum Passwort sichtbar in hell und dunkel, Registrieren auf ruhiger Fläche daneben. Kontoliste ohne roten Streifen, aktiver Bereich mit zarter Fläche. Bestellungen als ruhige Zeilen, Adressen auf ruhiger Fläche. Am Handy Kontobereiche als wischbare Pillen. Anmeldung und Registrierung bleiben unverändert.

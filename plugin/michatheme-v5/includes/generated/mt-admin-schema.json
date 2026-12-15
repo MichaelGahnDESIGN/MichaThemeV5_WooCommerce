@@ -1,6 +1,6 @@
 {
     "schemaVersion": 1,
-    "version": "2.5.13",
+    "version": "2.5.14",
     "edition": "free",
     "platform": "woocommerce",
     "groups": [
@@ -424,6 +424,16 @@
             "label": "Zahlungsarten im Footer zeigen",
             "help": "",
             "default": true
+        },
+        {
+            "id": "footer_payment_list",
+            "key": "mt-footer-payment-list",
+            "group": "footer",
+            "type": "text",
+            "mode": "simple",
+            "label": "Zahlungsarten",
+            "help": "Namen mit Komma trennen, z. B. PayPal, Visa, Klarna. Erscheinen als schlichte Schilder im Footer. Leer = ausgeblendet.",
+            "default": ""
         },
         {
             "id": "footer_trust",

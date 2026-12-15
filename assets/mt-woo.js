@@ -72,3 +72,14 @@
     }).observe(gal, { subtree: true, attributes: true, attributeFilter: ['class'] });
   }
 })();
+
+// Footer: am Handy starten die Gruppen zugeklappt (ohne JS bleiben sie offen)
+(function () {
+  'use strict';
+  var mq = window.matchMedia('(max-width: 768px)');
+  document.querySelectorAll('details[data-mt-fcol]').forEach(function (d) {
+    if (mq.matches) { d.open = false; }
+    // am Rechner immer offen (auch per Tastatur nicht zuklappen)
+    d.addEventListener('toggle', function () { if (!mq.matches && !d.open) { d.open = true; } });
+  });
+})();
