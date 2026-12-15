@@ -1,5 +1,9 @@
 # Änderungen am Plugin MichaThemeV5 (WooCommerce)
 
+## 2.5.10
+
+- Produktgalerie: Die Vorschaubilder stehen immer in einer Zeile (wischbar), kein einzelnes Bild mehr in Zeile 2. Die Zeile läuft beim Blättern zum aktiven Bild mit.
+
 ## 2.5.9
 
 - Produktgalerie: große Bilder mit runden Pfeilen im Bild, klare Vorschaubilder mit Rahmen am aktiven Bild statt Grauschleier. Am Handy lassen sich die Vorschaubilder wischen.

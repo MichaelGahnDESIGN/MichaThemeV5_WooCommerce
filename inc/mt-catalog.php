@@ -2,7 +2,7 @@
 /** AUTOMATISCH ERZEUGT aus themes/core/options.json (php bin/build-themes.php). Nicht von Hand ändern. */
 
 return [
-    'version' => '2.5.9',
+    'version' => '2.5.10',
     'groups' => [
         'colors' => [
             'label' => 'Farben',
