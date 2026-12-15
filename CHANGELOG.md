@@ -2,6 +2,13 @@
 
 Hier steht, was sich von Version zu Version geändert hat. Ältere Einträge bis 0.6.1 stammen aus der frühen Phase (Pre-Alpha).
 
+## [2.5.6] - 2026-12-15
+
+- Startseite: Die Vertrauens-Hinweise erscheinen jetzt auch als schmale Vorteils-Leiste ganz oben. Darunter stehen die Hauptkategorien als runde Bilder, am Handy zum Wischen.
+- Produktkarten zeigen „Lieferbar“, wenn der Artikel auf Lager ist. Einen eigenen Lieferzeit-Text kannst du im Customizer unter „Kategorie und Listing“ eintragen. Ohne Eintrag erscheint keiner.
+- Das Herz für die Merkliste sitzt unten rechts im Bild.
+- Alle drei Neuerungen lassen sich im Customizer abschalten.
+
 ## [2.5.5] - 2026-12-14
 
 - Neuer Kopfbereich wie bei JTL: Am Handy gibt es jetzt einen Menü-Knopf, das Menü klappt erst nach einem Tipp auf. Die Suche ist größer, der Warenkorb zeigt den Betrag. Das Menü ist ruhiger: aktiver Punkt fett, beim Drüberfahren eine zarte Fläche statt Unterstrich.

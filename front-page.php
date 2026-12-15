@@ -7,6 +7,7 @@
 defined('ABSPATH') || exit;
 get_header();
 $img = mt_opt('hero_image');
+echo mt_home_usp_html(); // phpcs:ignore WordPress.Security.EscapeOutput -- in inc/startseite.php escaped
 ?>
 <?php if (mt_opt('hero_style') !== 'none') : ?>
     <section class="mt-container">
@@ -19,6 +20,7 @@ $img = mt_opt('hero_image');
         </div>
     </section>
 <?php endif; ?>
+<?php echo mt_home_cats_html(); // phpcs:ignore WordPress.Security.EscapeOutput -- in inc/startseite.php escaped ?>
 <div class="mt-container">
     <?php while (have_posts()) : the_post(); the_content(); endwhile; ?>
 </div>

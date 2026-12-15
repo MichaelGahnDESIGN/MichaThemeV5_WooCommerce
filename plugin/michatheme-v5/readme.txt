@@ -3,7 +3,7 @@ Contributors: michaelgahndesign
 Requires at least: 6.4
 Tested up to: 7.1
 Requires PHP: 8.1
-Stable tag: 2.5.5
+Stable tag: 2.5.6
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -18,6 +18,12 @@ Die Aktiv-Meldung (höchstens einmal am Tag an theme.michael-gahn.de: Plugin, Ve
 Datenschutz: Zur Lizenzprüfung gehen nur Lizenzcode und Domain an https://theme.michael-gahn.de. Die Plugin-Empfehlungen werden nur im Admin geladen. Besucher Ihres Shops sind nicht betroffen.
 
 == Changelog ==
+
+= 2.5.6 =
+- Startseite: Die Vertrauens-Hinweise erscheinen jetzt auch als schmale Vorteils-Leiste ganz oben. Darunter stehen die Hauptkategorien als runde Bilder, am Handy zum Wischen.
+- Produktkarten zeigen „Lieferbar“, wenn der Artikel auf Lager ist. Einen eigenen Lieferzeit-Text kannst du im Customizer unter „Kategorie und Listing“ eintragen. Ohne Eintrag erscheint keiner.
+- Das Herz für die Merkliste sitzt unten rechts im Bild.
+- Alle drei Neuerungen lassen sich im Customizer abschalten.
 
 = 2.5.5 =
 * Neuer Kopfbereich: Menü-Knopf am Handy, große Suche, Warenkorb mit Betrag, ruhigeres Menü.
