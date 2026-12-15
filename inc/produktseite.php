@@ -1,6 +1,6 @@
 <?php
 /**
- * Produktseite 2.5.7: Varianten als Knöpfe, Kaufkasten über dem Knopf, Handy-Kaufleiste.
+ * Produktseite 2.5.8: Varianten als Knöpfe, Kaufkasten über dem Knopf, Handy-Kaufleiste.
  * Die echte WooCommerce-Auswahlliste bleibt (versteckt) im Formular, das Woo-Skript arbeitet weiter damit.
  */
 

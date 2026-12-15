@@ -1,5 +1,11 @@
 # Änderungen am Plugin MichaThemeV5 (WooCommerce)
 
+## 2.5.8
+
+- Produktseite: Varianten (z. B. Farbe, Größe) erscheinen als Knöpfe. Nicht lieferbare Varianten bleiben sichtbar, aber blass.
+- Über dem Kaufen-Knopf steht ein Kaufkasten mit Preis, Versand, Gesamtpreis und einem Liefertermin als Datum.
+- Am Handy gibt es unten eine Kaufleiste. Sie verschwindet, sobald der echte Knopf zu sehen ist.
+
 ## 2.5.7
 
 - MGD Tools: Unter „Weitere Plugins“ steht jetzt auch das Theme (Kategorie „Template“, Details im neuen Tab, nie ein Installieren-Knopf). Der Umschalter Automatisch / Hell / Dunkel zeigt Icons (halber Kreis, Sonne, Mond).

@@ -442,7 +442,7 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--mt-accent); wi
 .woocommerce ul.products li.product { container-type: inline-size; }
 :root:not([data-mt-listing="list"]) .woocommerce ul.products li.product > .mt-fav-toggle--card { top: calc(100cqw * var(--mt-ratio-h) - 44px - .5rem); }
 
-/* Produktseite 2.5.7 - Varianten als ruhige Knöpfe, Kaufkasten über dem Knopf, Handy-Leiste weg wenn Knopf sichtbar */
+/* Produktseite 2.5.8 - Varianten als ruhige Knöpfe, Kaufkasten über dem Knopf, Handy-Leiste weg wenn Knopf sichtbar */
 .single-product .mt-variant-select { display: none; }
 .single-product table.variations td, .single-product table.variations th { display: block; padding: 0; }
 .single-product table.variations th label { font-size: var(--mt-text-sm); color: var(--mt-text-muted); font-weight: 400; margin: 0 0 .5rem; }
