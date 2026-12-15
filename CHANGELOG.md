@@ -2,6 +2,10 @@
 
 Hier steht, was sich von Version zu Version geändert hat. Ältere Einträge bis 0.6.1 stammen aus der frühen Phase (Pre-Alpha).
 
+## [2.5.17] - 2026-12-16
+
+- Dunkelmodus-Feinschliff: Produktbilder liegen im Dunkeln auf einer hellgrauen Fläche mit runden Ecken und sind leicht gedimmt. Deutlicher roter Fokus-Rahmen für die Tastatur, kein weißes Aufblitzen beim Laden, dunkle Auswahllisten und Scrollbalken, Karten-Hover als feine Linie statt Schatten, Teilen-Knöpfe im Dunkeln gut lesbar. Im hellen Modus ändert sich nichts.
+
 ## [2.5.16] - 2026-12-15
 
 - Kasse: Schrittleiste Warenkorb, Kasse, Bestätigung über der Kasse, nummerierte Abschnitte mit feinen Linien, große ruhige Felder mit deutlichen Fehlern am Feld, Versand- und Zahlarten als ruhige Zeilen, Bestellübersicht auf ruhiger Fläche, die beim Scrollen stehen bleibt. Der Bestell-Knopf ist rund in Textfarbe. Ablauf, Pflichtangaben, Knopftext „Zahlungspflichtig bestellen“ und die Häkchen bleiben unverändert.

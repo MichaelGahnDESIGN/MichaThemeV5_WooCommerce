@@ -1,5 +1,9 @@
 # Änderungen am Plugin MichaThemeV5 (WooCommerce)
 
+## 2.5.17
+
+- Dunkelmodus-Feinschliff: Produktbilder liegen im Dunkeln auf einer hellgrauen Fläche mit runden Ecken und sind leicht gedimmt. Deutlicher roter Fokus-Rahmen für die Tastatur, kein weißes Aufblitzen beim Laden, dunkle Auswahllisten und Scrollbalken, Karten-Hover als feine Linie statt Schatten, Teilen-Knöpfe im Dunkeln gut lesbar. Im hellen Modus ändert sich nichts.
+
 ## 2.5.16
 
 - Kasse: Schrittleiste Warenkorb, Kasse, Bestätigung über der Kasse, nummerierte Abschnitte mit feinen Linien, große ruhige Felder mit deutlichen Fehlern am Feld, Versand- und Zahlarten als ruhige Zeilen, Bestellübersicht auf ruhiger Fläche, die beim Scrollen stehen bleibt. Der Bestell-Knopf ist rund in Textfarbe. Ablauf, Pflichtangaben, Knopftext „Zahlungspflichtig bestellen“ und die Häkchen bleiben unverändert.
