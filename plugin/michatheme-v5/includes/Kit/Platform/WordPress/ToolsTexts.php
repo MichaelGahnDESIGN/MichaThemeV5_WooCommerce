@@ -49,6 +49,8 @@ final class ToolsTexts
     public const LIC_NONE = \Mgd\MichaThemeV5\Kit\License\LicenseCardTexts::NONE;
     public const LIC_NOT_INCLUDED = \Mgd\MichaThemeV5\Kit\License\LicenseCardTexts::NOT_INCLUDED;
     public const LIC_GRACE = \Mgd\MichaThemeV5\Kit\License\LicenseCardTexts::GRACE;
+    // Wasserzeichen im Pro-Paket, nur die letzten 4 Zeichen
+    public const LIC_WATERMARK = \Mgd\MichaThemeV5\Kit\License\LicenseCardTexts::WATERMARK;
     public const LIC_NO_PRO = \Mgd\MichaThemeV5\Kit\License\LicenseCardTexts::NO_PRO;
     public const LIC_CHECKED = 'Lizenz geprüft am %s. Das Ergebnis wird bis zu 24 Stunden gespeichert.';
     // gleicher Text wie auf der Karte in Weitere Plugins
@@ -91,6 +93,14 @@ final class ToolsTexts
     public const LIC_DOMAIN = \Mgd\MichaThemeV5\Kit\License\LicenseCardTexts::DOMAIN;
     public const LIC_LAST_CHECK = \Mgd\MichaThemeV5\Kit\License\LicenseCardTexts::LAST_CHECK;
     public const LIC_PER_PLUGIN = 'Freigeschaltet je Plugin';
+    public const LIC_PER_LEAD = 'Welche Pro-Funktionen auf dieser Website laufen.';
+    public const LIC_WITH_PRO = 'Plugins mit Pro';
+    public const LIC_FREE_ONLY = 'Kostenlos, ohne Pro-Version';
+    public const LIC_FREE_NOTE = 'Diese Plugins sind komplett kostenlos. Du musst hier nichts tun.';
+    public const LIC_ON = 'Freigeschaltet';
+    public const LIC_OFF = 'Nicht freigeschaltet';
+    public const LIC_OWN = 'Eigener Lizenzcode';
+    public const LIC_SEE_PRO = 'Pro ansehen';
     public const LIC_COL_PLUGIN = 'Plugin';
     public const LIC_COL_WHAT = 'Pro-Funktion';
     public const LIC_COL_ART = 'Lizenz';
@@ -129,5 +139,14 @@ final class ToolsTexts
     public const ACC_PILL_OFF = \Mgd\MichaThemeV5\Kit\Account\AccountTexts::PILL_OFF;
     public const ACC_LEAD_CONNECTED = \Mgd\MichaThemeV5\Kit\Account\AccountTexts::LEAD_CONNECTED;
     public const ACC_WAIT = \Mgd\MichaThemeV5\Kit\Account\AccountTexts::WAIT;
+    // Fenster nach Konto verbinden (Kit 1.27, Wunsch Michael)
+    public const ACC_OK_TITLE = 'Erfolgreich verbunden';
+    public const ACC_OK_TEXT = 'Diese Website ist jetzt mit deinem Konto verbunden. Updates und deine Lizenzen laufen ab sofort darüber.';
+    public const ACC_OK_TEXT_NAME = 'Diese Website ist jetzt mit deinem Konto %s verbunden. Updates und deine Lizenzen laufen ab sofort darüber.';
+    public const ACC_OK_BTN = 'Alles klar';
+    public const ACC_FAIL_TITLE = 'Nicht verbunden';
+    public const ACC_FAIL_TEXT = 'Upsi, da ist was schief gelaufen, versuche es noch einmal.';
+    public const ACC_RETRY = 'Noch einmal verbinden';
+    public const ACC_CLOSE = 'Schließen';
     public const RETRY = 'Das hat nicht geklappt. Bitte lade die Seite neu und versuche es noch einmal.';
 }

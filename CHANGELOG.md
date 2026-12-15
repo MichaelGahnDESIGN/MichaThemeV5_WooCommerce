@@ -2,6 +2,11 @@
 
 Hier steht, was sich von Version zu Version geändert hat. Ältere Einträge bis 0.6.1 stammen aus der frühen Phase (Pre-Alpha).
 
+## [2.5.7] - 2026-12-15
+
+- MGD Tools: Unter „Weitere Plugins“ steht jetzt auch das Theme (Kategorie „Template“, Details im neuen Tab, nie ein Installieren-Knopf). Der Umschalter Automatisch / Hell / Dunkel zeigt Icons (halber Kreis, Sonne, Mond).
+- Neuer Baukasten 1.28.0: Pro-Plugins werden nur noch mit der passenden Lizenz freigeschaltet. Ein fehlgeschlagenes Update löscht beim Aufräumen keine Daten mehr.
+
 ## [2.5.6] - 2026-12-15
 
 - Startseite: Die Vertrauens-Hinweise erscheinen jetzt auch als schmale Vorteils-Leiste ganz oben. Darunter stehen die Hauptkategorien als runde Bilder, am Handy zum Wischen.
