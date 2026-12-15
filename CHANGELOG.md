@@ -2,6 +2,10 @@
 
 Hier steht, was sich von Version zu Version geändert hat. Ältere Einträge bis 0.6.1 stammen aus der frühen Phase (Pre-Alpha).
 
+## [2.5.9] - 2026-12-15
+
+- Produktgalerie: große Bilder mit runden Pfeilen im Bild, klare Vorschaubilder mit Rahmen am aktiven Bild statt Grauschleier. Am Handy lassen sich die Vorschaubilder wischen.
+
 ## [2.5.8] - 2026-12-15
 
 - Produktseite: Varianten (z. B. Farbe, Größe) erscheinen als Knöpfe. Nicht lieferbare Varianten bleiben sichtbar, aber blass.

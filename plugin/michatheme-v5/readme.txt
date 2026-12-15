@@ -3,7 +3,7 @@ Contributors: michaelgahndesign
 Requires at least: 6.4
 Tested up to: 7.1
 Requires PHP: 8.1
-Stable tag: 2.5.8
+Stable tag: 2.5.9
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -18,6 +18,9 @@ Die Aktiv-Meldung (höchstens einmal am Tag an theme.michael-gahn.de: Plugin, Ve
 Datenschutz: Zur Lizenzprüfung gehen nur Lizenzcode und Domain an https://theme.michael-gahn.de. Die Plugin-Empfehlungen werden nur im Admin geladen. Besucher Ihres Shops sind nicht betroffen.
 
 == Changelog ==
+
+= 2.5.9 =
+- Produktgalerie: große Bilder mit runden Pfeilen im Bild, klare Vorschaubilder mit Rahmen am aktiven Bild statt Grauschleier. Am Handy lassen sich die Vorschaubilder wischen.
 
 = 2.5.8 =
 - Produktseite: Varianten (z. B. Farbe, Größe) erscheinen als Knöpfe. Nicht lieferbare Varianten bleiben sichtbar, aber blass.

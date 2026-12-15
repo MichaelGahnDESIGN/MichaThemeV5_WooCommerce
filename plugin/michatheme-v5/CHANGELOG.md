@@ -1,5 +1,9 @@
 # Änderungen am Plugin MichaThemeV5 (WooCommerce)
 
+## 2.5.9
+
+- Produktgalerie: große Bilder mit runden Pfeilen im Bild, klare Vorschaubilder mit Rahmen am aktiven Bild statt Grauschleier. Am Handy lassen sich die Vorschaubilder wischen.
+
 ## 2.5.8
 
 - Produktseite: Varianten (z. B. Farbe, Größe) erscheinen als Knöpfe. Nicht lieferbare Varianten bleiben sichtbar, aber blass.
