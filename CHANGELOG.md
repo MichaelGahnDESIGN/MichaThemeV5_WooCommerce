@@ -2,6 +2,10 @@
 
 Hier steht, was sich von Version zu Version geändert hat. Ältere Einträge bis 0.6.1 stammen aus der frühen Phase (Pre-Alpha).
 
+## [2.5.12] - 2026-12-15
+
+- Warenkorb: Artikel als ruhige Zeilen, runde Mengenwahl und runder Entfernen-Knopf, Summe auf ruhiger Fläche (bleibt beim Scrollen stehen), „Weiter zur Kasse“ in Textfarbe, Gewährleistungs-Hinweis ohne Streifen links, leerer Warenkorb als ruhiger Kasten mit Knopf zum Shop. Klassischer Warenkorb: fester Kassen-Streifen am Handy. Preise, Steuern und Kasse bleiben unverändert.
+
 ## [2.5.11] - 2026-12-15
 
 - Kategorieseite: Kopf mit Pfad, großem Titel und Artikelanzahl, Unterkategorien als wischbare Pillen, Anzahl und Sortierung in einer Zeile, runde Seitenzahlen (aktuelle Seite in Textfarbe), leerer Zustand als ruhiger Kasten.

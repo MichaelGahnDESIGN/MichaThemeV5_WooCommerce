@@ -1,5 +1,9 @@
 # Änderungen am Plugin MichaThemeV5 (WooCommerce)
 
+## 2.5.12
+
+- Warenkorb: Artikel als ruhige Zeilen, runde Mengenwahl und runder Entfernen-Knopf, Summe auf ruhiger Fläche (bleibt beim Scrollen stehen), „Weiter zur Kasse“ in Textfarbe, Gewährleistungs-Hinweis ohne Streifen links, leerer Warenkorb als ruhiger Kasten mit Knopf zum Shop. Klassischer Warenkorb: fester Kassen-Streifen am Handy. Preise, Steuern und Kasse bleiben unverändert.
+
 ## 2.5.11
 
 - Kategorieseite: Kopf mit Pfad, großem Titel und Artikelanzahl, Unterkategorien als wischbare Pillen, Anzahl und Sortierung in einer Zeile, runde Seitenzahlen (aktuelle Seite in Textfarbe), leerer Zustand als ruhiger Kasten.
