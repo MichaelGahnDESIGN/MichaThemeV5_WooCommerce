@@ -1,40 +1,31 @@
 <?php
 /**
  * Startseite + Produktkarten (Schritt 2): Vorteils-Leiste, runde Kategorien, Lieferstatus.
- * Schalter liegen nur hier im Theme (Customizer), nicht im gemeinsamen Katalog.
+ * Schalter kommen aus dem Katalog (MGD Tools und Customizer).
  *
  * @package MichaThemeV5
  */
 defined('ABSPATH') || exit;
 
-// Schalter im Customizer > Startseite / Kategorie und Listing
-add_action('customize_register', static function (WP_Customize_Manager $wp): void {
-    $wp->add_setting('mt_home_usp', ['default' => true, 'sanitize_callback' => 'rest_sanitize_boolean']);
-    $wp->add_control('mt_home_usp', [
-        'section' => 'mt_hero', 'type' => 'checkbox', 'label' => 'Vorteils-Leiste unter dem Kopf',
-        'description' => 'Zeigt die Vertrauens-Hinweise (Bereich Footer) als schmale Leiste oben auf der Startseite. Ohne eingetragene Hinweise erscheint nichts.',
-    ]);
-    $wp->add_setting('mt_home_cats', ['default' => true, 'sanitize_callback' => 'rest_sanitize_boolean']);
-    $wp->add_control('mt_home_cats', [
-        'section' => 'mt_hero', 'type' => 'checkbox', 'label' => 'Runde Kategorien auf der Startseite',
-        'description' => 'Zeigt die Hauptkategorien mit Bild unter dem Hero-Bereich (höchstens 8).',
-    ]);
-    $wp->add_setting('mt_card_stock', ['default' => true, 'sanitize_callback' => 'rest_sanitize_boolean']);
-    $wp->add_control('mt_card_stock', [
-        'section' => 'mt_listing', 'type' => 'checkbox', 'label' => 'Lieferstatus auf Produktkarten',
-        'description' => 'Zeigt „Lieferbar“, wenn der Artikel auf Lager ist.',
-    ]);
-    $wp->add_setting('mt_card_delivery', ['default' => '', 'sanitize_callback' => 'sanitize_text_field']);
-    $wp->add_control('mt_card_delivery', [
-        'section' => 'mt_listing', 'type' => 'text', 'label' => 'Lieferzeit-Text (optional)',
-        'description' => 'Nur eintragen, was für alle Artikel stimmt, z. B. „Lieferzeit 1–3 Werktage“. Leer lassen = kein Text.',
-    ]);
+// Alte Customizer-Schalter (bis 2.5.17) einmalig in den Katalog übernehmen, damit nix verloren geht
+add_action('after_setup_theme', static function (): void {
+    if (get_option('mt_einstellungen_migriert')) {
+        return;
+    }
+    $mods = get_theme_mods() ?: [];
+    $map = ['mt_home_usp' => 'mt-home-usp', 'mt_home_cats' => 'mt-home-categories', 'mt_card_stock' => 'mt-card-stock', 'mt_card_delivery' => 'mt-card-delivery'];
+    foreach ($map as $alt => $neu) {
+        if (array_key_exists($alt, $mods) && !array_key_exists($neu, $mods)) {
+            set_theme_mod($neu, $mods[$alt]);
+        }
+    }
+    update_option('mt_einstellungen_migriert', 1, false);
 }, 20);
 
 /** Vorteils-Leiste aus den Vertrauens-Hinweisen */
 function mt_home_usp_html(): string
 {
-    if (!get_theme_mod('mt_home_usp', true)) {
+    if (!mt_opt('home_usp')) {
         return '';
     }
     $items = array_filter(array_map('trim', [(string) mt_opt('trust_1'), (string) mt_opt('trust_2'), (string) mt_opt('trust_3')]));
@@ -52,7 +43,7 @@ function mt_home_usp_html(): string
 /** Runde Hauptkategorien mit Bild */
 function mt_home_cats_html(): string
 {
-    if (!get_theme_mod('mt_home_cats', true) || !taxonomy_exists('product_cat')) {
+    if (!mt_opt('home_categories') || !taxonomy_exists('product_cat')) {
         return '';
     }
     $terms = get_terms([
@@ -75,12 +66,12 @@ function mt_home_cats_html(): string
 // Lieferstatus auf Karten - nur echte Lagerdaten, Zeile immer da damit Preise auf einer Linie bleiben
 add_action('woocommerce_after_shop_loop_item_title', static function (): void {
     global $product;
-    if (!get_theme_mod('mt_card_stock', true) || !($product instanceof WC_Product)) {
+    if (!mt_opt('card_stock') || !($product instanceof WC_Product)) {
         return;
     }
     $txt = '';
     if ($product->is_in_stock() && !$product->is_on_backorder(1)) {
-        $extra = trim((string) get_theme_mod('mt_card_delivery', ''));
+        $extra = trim((string) mt_opt('card_delivery'));
         $txt = '<span class="mt-card__dot" aria-hidden="true"></span>' . esc_html__('Lieferbar', 'michathemev5')
             . ($extra !== '' ? '<span class="mt-card__delivery">, ' . esc_html($extra) . '</span>' : '');
     }

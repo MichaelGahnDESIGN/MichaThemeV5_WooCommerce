@@ -8,6 +8,9 @@ defined('ABSPATH') || exit;
 // Schrittleiste Warenkorb > Kasse > Bestätigung, $aktiv = 2 oder 3
 function mt_checkout_steps_html(int $aktiv): string
 {
+    if (!mt_opt('checkout_steps')) {
+        return ''; // Schalter in MGD Tools aus
+    }
     $schritte = [
         1 => [__('Warenkorb', 'michathemev5'), wc_get_cart_url()],
         2 => [__('Kasse', 'michathemev5'), ''],

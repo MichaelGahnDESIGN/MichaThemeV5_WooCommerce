@@ -23,7 +23,7 @@ function mt_price_text(float $price): string
 
 // Varianten-Knöpfe hinter jede Auswahlliste, Liste selbst bleibt für Woo
 add_filter('woocommerce_dropdown_variation_attribute_options_html', function (string $html, array $args): string {
-    if (empty($args['options']) || !($args['product'] instanceof WC_Product)) {
+    if (empty($args['options']) || !($args['product'] instanceof WC_Product) || !mt_opt('variant_buttons')) {
         return $html;
     }
     $attr = (string) $args['attribute'];

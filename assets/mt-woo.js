@@ -99,7 +99,8 @@
     });
     var hs = Array.prototype.filter.call(prose.querySelectorAll('h2'), function (h) { return h.textContent.trim() !== ''; });
     var box = prose.closest('.mt-read');
-    if (hs.length < MIN || !box) { return; }
+    // Schalter content_toc in MGD Tools aus > keine Liste
+    if (hs.length < MIN || !box || document.documentElement.getAttribute('data-mt-content-toc') === '0') { return; }
     var nav = document.createElement('nav');
     nav.className = 'mt-toc';
     nav.setAttribute('aria-label', document.documentElement.lang.indexOf('de') === 0 ? 'Auf dieser Seite' : 'On this page');

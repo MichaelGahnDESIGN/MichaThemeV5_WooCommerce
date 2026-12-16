@@ -10,7 +10,7 @@ defined('ABSPATH') || exit;
 
 // Streifen mit Gesamt + Zur Kasse, verschwindet wenn der echte Knopf sichtbar ist > mt-buybox.js
 add_action('woocommerce_after_cart', static function (): void {
-    if (!function_exists('WC') || !WC()->cart || WC()->cart->is_empty()) {
+    if (!function_exists('WC') || !WC()->cart || WC()->cart->is_empty() || !mt_opt('cart_bar')) {
         return;
     }
     printf(

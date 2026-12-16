@@ -2,7 +2,7 @@
 /** AUTOMATISCH ERZEUGT aus themes/core/options.json (php bin/build-themes.php). Nicht von Hand ändern. */
 
 return [
-    'version' => '2.5.17',
+    'version' => '2.5.18',
     'groups' => [
         'colors' => [
             'label' => 'Farben',
@@ -47,6 +47,14 @@ return [
         'legal' => [
             'label' => 'Recht',
             'help' => 'Preisangaben und Pflichttexte',
+        ],
+        'cart' => [
+            'label' => 'Warenkorb und Kasse',
+            'help' => 'Warenkorb und Bestellschritte',
+        ],
+        'content' => [
+            'label' => 'Inhaltsseiten',
+            'help' => 'Lange Texte wie Über uns oder FAQ',
         ],
         'a11y' => [
             'label' => 'Barrierefreiheit',
@@ -128,6 +136,16 @@ return [
                 'footer' => 'Footer',
                 'account' => 'Benutzerkonto-Einstellungen',
             ],
+        ],
+        'dark_image_surface' => [
+            'key' => 'mt-dark-image-surface',
+            'group' => 'colors',
+            'type' => 'toggle',
+            'mode' => 'simple',
+            'label' => 'Ruhige Bildfläche für Produktbilder im Dunkeln',
+            'help' => '',
+            'default' => true,
+            'attr' => 'data-mt-img-surface',
         ],
         'font_body' => [
             'key' => 'mt-font-body',
@@ -511,6 +529,26 @@ return [
             'help' => 'Eigenes Bild verwenden, keine Stockfotos ohne Lizenz.',
             'default' => '',
         ],
+        'home_usp' => [
+            'key' => 'mt-home-usp',
+            'group' => 'hero',
+            'type' => 'toggle',
+            'mode' => 'simple',
+            'label' => 'Vorteils-Leiste auf der Startseite',
+            'help' => '',
+            'default' => true,
+            'attr' => 'data-mt-home-usp',
+        ],
+        'home_categories' => [
+            'key' => 'mt-home-categories',
+            'group' => 'hero',
+            'type' => 'toggle',
+            'mode' => 'simple',
+            'label' => 'Runde Kategorie-Kacheln auf der Startseite',
+            'help' => '',
+            'default' => true,
+            'attr' => 'data-mt-home-cats',
+        ],
         'listing_layout' => [
             'key' => 'mt-listing-layout',
             'group' => 'listing',
@@ -593,6 +631,25 @@ return [
                 'top' => 'Oben',
             ],
         ],
+        'card_stock' => [
+            'key' => 'mt-card-stock',
+            'group' => 'listing',
+            'type' => 'toggle',
+            'mode' => 'simple',
+            'label' => 'Lieferstatus auf der Produktkarte',
+            'help' => '',
+            'default' => true,
+            'attr' => 'data-mt-card-stock',
+        ],
+        'card_delivery' => [
+            'key' => 'mt-card-delivery',
+            'group' => 'listing',
+            'type' => 'text',
+            'mode' => 'simple',
+            'label' => 'Lieferzeit-Text auf der Produktkarte (optional)',
+            'help' => 'Nur eintragen, was für alle Artikel stimmt, z. B. „Lieferzeit 1–3 Werktage“. Leer = kein Text.',
+            'default' => '',
+        ],
         'detail_layout' => [
             'key' => 'mt-detail-layout',
             'group' => 'detail',
@@ -646,6 +703,16 @@ return [
                 'tabs' => 'Reiter',
                 'accordion' => 'Aufklappbar',
             ],
+        ],
+        'variant_buttons' => [
+            'key' => 'mt-variant-buttons',
+            'group' => 'detail',
+            'type' => 'toggle',
+            'mode' => 'simple',
+            'label' => 'Varianten als Knöpfe statt Auswahlliste',
+            'help' => '',
+            'default' => true,
+            'attr' => 'data-mt-variant-btns',
         ],
         'legal_price_note' => [
             'key' => 'mt-legal-price-note',
@@ -1176,6 +1243,36 @@ return [
                 'normal' => 'Normal',
                 'wide' => 'Breit',
             ],
+        ],
+        'cart_bar' => [
+            'key' => 'mt-cart-bar',
+            'group' => 'cart',
+            'type' => 'toggle',
+            'mode' => 'simple',
+            'label' => 'Fester Kassen-Streifen im Warenkorb am Handy',
+            'help' => '',
+            'default' => true,
+            'attr' => 'data-mt-cartbar',
+        ],
+        'checkout_steps' => [
+            'key' => 'mt-checkout-steps',
+            'group' => 'cart',
+            'type' => 'toggle',
+            'mode' => 'simple',
+            'label' => 'Schrittanzeige in der Kasse',
+            'help' => '',
+            'default' => true,
+            'attr' => 'data-mt-checkout-steps',
+        ],
+        'content_toc' => [
+            'key' => 'mt-content-toc',
+            'group' => 'content',
+            'type' => 'toggle',
+            'mode' => 'simple',
+            'label' => 'Liste „Auf dieser Seite“ bei langen Texten',
+            'help' => '',
+            'default' => true,
+            'attr' => 'data-mt-content-toc',
         ],
         'legal_shipping_time' => [
             'key' => 'mt-legal-shipping-time',
