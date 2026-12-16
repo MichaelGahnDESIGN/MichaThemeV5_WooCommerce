@@ -2,6 +2,10 @@
 
 Hier steht, was sich von Version zu Version geändert hat. Ältere Einträge bis 0.6.1 stammen aus der frühen Phase (Pre-Alpha).
 
+## [2.5.19] - 2026-12-16
+
+- Neu: Einmal am Tag prüft dein Shop, ob Theme- und Plugin-Dateien noch dem Original entsprechen. Weicht etwas ab, bekommst du einen Hinweis in der Plugin-Liste und eine E-Mail. Es wird nichts abgeschaltet.
+
 ## [2.5.18] - 2026-12-16
 
 - Einstellungen: jede neue Funktion hat einen Schalter in MGD Tools (Vorteils-Leiste, Kategorie-Kacheln, Lieferstatus und Lieferzeit-Text auf der Karte, Varianten-Knöpfe, Kassen-Streifen, Schrittanzeige, Auf dieser Seite, Bildfläche im Dunkeln), ab Werk an. Siegel-Schalter blendet auch Ausverkauft aus.

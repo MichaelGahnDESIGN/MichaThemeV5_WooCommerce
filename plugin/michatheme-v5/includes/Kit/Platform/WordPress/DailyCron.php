@@ -5,7 +5,8 @@ declare(strict_types=1);
 namespace Mgd\MichaThemeV5\Kit\Platform\WordPress;
 
 use Mgd\MichaThemeV5\Kit\Install\{CallbackStore, CurlTransport};
-use Mgd\MichaThemeV5\Kit\License\{DailyCheck, LicenseClient, LicenseTexts};
+use Mgd\MichaThemeV5\Kit\License\{DailyCheck, FreeIntegrity, LicenseClient, LicenseTexts};
+use Mgd\MichaThemeV5\Kit\License\ChecksumList;
 use Mgd\MichaThemeV5\Kit\Support\Text;
 
 // Tagescheck per WP-Cron (Kit 1.25.0, kit-125-schnittstelle.md Abschnitt 3). Nur auf Wunsch des Plugins (opt-in)
@@ -60,11 +61,85 @@ final class DailyCron
         }
     }
 
+    /** @var array<string,true> */
+    private static array $free = [];
+
+    /**
+     * Themes + Gratis-Plugins (Kit 1.32): meldet Setup::boot() von selbst an, keine Lizenz nötig
+     * Liegt im Plugin ein theme/<name> (MichaTheme), wird das installierte Theme gleicher Version mitgeprüft
+     */
+    public static function free(string $product, string $platform, string $version, string $pluginFile): void
+    {
+        try {
+            if (isset(self::$free[$product]) || !FreeIntegrity::applies($product) || preg_match(ChecksumList::VERSION_RE, $version) !== 1
+                || !function_exists('add_action') || !function_exists('wp_next_scheduled')) {
+                return;
+            }
+            self::$free[$product] = true;
+            $opt = self::STATE_OPT_PREFIX . str_replace('-', '_', $product);
+            $key = static fn (int $i): string => $i === 0 ? $opt : $opt . '__' . $i;
+            $store = static fn (int $i): CallbackStore => new CallbackStore(
+                static fn (): mixed => \get_option($key($i), ''),
+                static function (string $v) use ($key, $i): void {
+                    \update_option($key($i), $v, false);
+                },
+            );
+            $dir = \dirname($pluginFile);
+            $hook = self::HOOK_PREFIX . str_replace('-', '_', $product);
+            $targets = static fn (): array => FreeIntegrity::targets($dir, $version, 'theme', function_exists('get_theme_root') ? (string) \get_theme_root() : '', 'style.css');
+            \add_action($hook, static function () use ($targets, $product, $platform, $version, $store, $pluginFile): void {
+                $r = FreeIntegrity::run($targets(), $product, $version, $store, new CurlTransport('MGDKit/1.0 (' . $platform . ')'));
+                if ($r['notify']) {
+                    self::freeMail(self::name($pluginFile, $product), $version, $r['changed']);
+                }
+            });
+            \add_action('after_plugin_row_' . \plugin_basename($pluginFile), static function () use ($targets, $store, $version, $pluginFile, $product): void {
+                if (!\current_user_can('manage_options')) {
+                    return;
+                }
+                foreach (array_keys($targets()) as $i) {
+                    $s = $store($i)->load();
+                    if (DailyCheck::changedIn($store($i)) && ($s['version'] ?? '') === $version) {
+                        echo self::row(self::name($pluginFile, $product), FreeIntegrity::WARN);
+
+                        return;
+                    }
+                }
+            });
+            \add_action('init', static function () use ($hook): void {
+                if (!\wp_next_scheduled($hook)) {
+                    \wp_schedule_event(time() + DailyCheck::jitter(), 'daily', $hook);
+                }
+            });
+        } catch (\Throwable) {
+        }
+    }
+
+    /** @param list<string> $changed */
+    private static function freeMail(string $name, string $version, array $changed): void
+    {
+        try {
+            $to = (string) \get_option('admin_email', '');
+            if (!\is_email($to)) {
+                return;
+            }
+            $m = FreeIntegrity::message($name, (string) \wp_parse_url((string) \home_url(), PHP_URL_HOST), $version, $changed);
+            \wp_mail($to, $m['subject'], $m['body']);
+        } catch (\Throwable) {
+        }
+    }
+
+    // nur Tests
+    public static function forgetFree(): void
+    {
+        self::$free = [];
+    }
+
     /** Zeile in der Plugin-Liste, testbar */
-    public static function row(string $name): string
+    public static function row(string $name, string $text = LicenseTexts::INTEGRITY_WARN): string
     {
         return '<tr class="plugin-update-tr active mgd-kit-integrity"><td colspan="4" class="plugin-update colspanchange"><div class="notice inline notice-warning notice-alt"><p>'
-            . Text::e(sprintf(LicenseTexts::INTEGRITY_WARN, $name)) . '</p></div></td></tr>';
+            . Text::e(sprintf($text, $name)) . '</p></div></td></tr>';
     }
 
     /**

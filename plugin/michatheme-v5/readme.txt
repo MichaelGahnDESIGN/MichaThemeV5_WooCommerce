@@ -3,7 +3,7 @@ Contributors: michaelgahndesign
 Requires at least: 6.4
 Tested up to: 7.1
 Requires PHP: 8.1
-Stable tag: 2.5.18
+Stable tag: 2.5.19
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -18,6 +18,9 @@ Die Aktiv-Meldung (höchstens einmal am Tag an theme.michael-gahn.de: Plugin, Ve
 Datenschutz: Zur Lizenzprüfung gehen nur Lizenzcode und Domain an https://theme.michael-gahn.de. Die Plugin-Empfehlungen werden nur im Admin geladen. Besucher Ihres Shops sind nicht betroffen.
 
 == Changelog ==
+
+= 2.5.19 =
+- Neu: Einmal am Tag prüft dein Shop, ob Theme- und Plugin-Dateien noch dem Original entsprechen. Weicht etwas ab, bekommst du einen Hinweis in der Plugin-Liste und eine E-Mail. Es wird nichts abgeschaltet.
 
 = 2.5.18 =
 - Einstellungen: jede neue Funktion hat einen Schalter in MGD Tools (Vorteils-Leiste, Kategorie-Kacheln, Lieferstatus und Lieferzeit-Text auf der Karte, Varianten-Knöpfe, Kassen-Streifen, Schrittanzeige, Auf dieser Seite, Bildfläche im Dunkeln), ab Werk an. Siegel-Schalter blendet auch Ausverkauft aus.

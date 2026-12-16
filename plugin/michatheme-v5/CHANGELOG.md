@@ -1,5 +1,9 @@
 # Änderungen am Plugin MichaThemeV5 (WooCommerce)
 
+## 2.5.19
+
+- Neu: Einmal am Tag prüft dein Shop, ob Theme- und Plugin-Dateien noch dem Original entsprechen. Weicht etwas ab, bekommst du einen Hinweis in der Plugin-Liste und eine E-Mail. Es wird nichts abgeschaltet.
+
 ## 2.5.18
 
 - Einstellungen: jede neue Funktion hat einen Schalter in MGD Tools (Vorteils-Leiste, Kategorie-Kacheln, Lieferstatus und Lieferzeit-Text auf der Karte, Varianten-Knöpfe, Kassen-Streifen, Schrittanzeige, Auf dieser Seite, Bildfläche im Dunkeln), ab Werk an. Siegel-Schalter blendet auch Ausverkauft aus.
