@@ -191,7 +191,7 @@ Alle MGD-Plugins für WordPress, Shopware, JTL und Shopify findest du im Katalog
 
 ## Lizenz
 
-Das Theme steht unter **GPL-2.0-or-later** (siehe `style.css` und [`LICENSE`](LICENSE)), weil WordPress und WooCommerce selbst GPL sind. Marke, Name, Update-Service und Pro-Inhalte vom Server sind davon getrennt (siehe [`MGD-HINWEISE.md`](MGD-HINWEISE.md)). Updates und Support: Konto auf https://theme.michael-gahn.de (Bedingungen ab Veröffentlichung). _Entwurf, anwaltlich zu prüfen._
+Das Theme steht unter **GPL-2.0-or-later** (siehe `style.css` und [`LICENSE`](LICENSE)), weil WordPress und WooCommerce selbst GPL sind. Marke, Name, Update-Service und Pro-Inhalte vom Server sind davon getrennt (siehe [`MGD-HINWEISE.md`](MGD-HINWEISE.md)). Updates und Support: Konto auf https://theme.michael-gahn.de (Bedingungen: /nutzungsbedingungen). _Keine Rechtsberatung._
 
 - Die mitgelieferten Schriften stehen unter der SIL Open Font License. Die Lizenztexte liegen in `assets/mt/fonts/`.
 - Fremdcode und Plugins behalten ihre eigene Lizenz.
