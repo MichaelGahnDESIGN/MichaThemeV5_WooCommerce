@@ -1,5 +1,9 @@
 # Änderungen am Plugin MichaThemeV5 (WooCommerce)
 
+## [2.5.20] - 2026-12-24
+
+- Neu: Baukasten 1.33.0: Die freiwillige Integritätsmeldung sendet nur noch einen Gesamt-Wert der Programmdateien (keine Dateinamen). Neu: Theme und Plugin stehen jetzt unter GPL-2.0-or-later, Hinweise zu Lizenz und Diensten stehen in MGD-HINWEISE.md. Dein Shop läuft wie bisher ohne Konto weiter.
+
 ## 2.5.19
 
 - Neu: Einmal am Tag prüft dein Shop, ob Theme- und Plugin-Dateien noch dem Original entsprechen. Weicht etwas ab, bekommst du einen Hinweis in der Plugin-Liste und eine E-Mail. Es wird nichts abgeschaltet.
