@@ -2,6 +2,10 @@
 
 Hier steht, was sich von Version zu Version geändert hat. Ältere Einträge bis 0.6.1 stammen aus der frühen Phase (Pre-Alpha).
 
+## [2.5.21] - 2026-12-25
+
+- Baukasten 1.34.0: Updates tragen jetzt ein digitales Wasserzeichen, damit Originaldateien erkennbar bleiben. Theme und Plugin stehen unter GPL-2.0-or-later. Dein Shop läuft wie bisher ohne Konto weiter.
+
 ## [2.5.20] - 2026-12-24
 
 - Neu: Baukasten 1.33.0: Die freiwillige Integritätsmeldung sendet nur noch einen Gesamt-Wert der Programmdateien (keine Dateinamen). Neu: Theme und Plugin stehen jetzt unter GPL-2.0-or-later, Hinweise zu Lizenz und Diensten stehen in MGD-HINWEISE.md. Dein Shop läuft wie bisher ohne Konto weiter.
