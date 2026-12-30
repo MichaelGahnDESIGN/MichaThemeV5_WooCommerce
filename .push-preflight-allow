@@ -1,0 +1,2 @@
+# reason: Test-Token mit Inhalt "test" und Signatur "signature", kein Zugang
+tests/license-admin.php:^\$code = 'eyJhbGciOiJFZERTQSJ9\.eyJzdWIiOiJ0ZXN0In0\.c2lnbmF0dXJl';$
