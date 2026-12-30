@@ -2,7 +2,7 @@
 
 Theme von Michael Gahn DESIGN mit Hell-/Dunkelmodus, vielen Optionen und rechtssicherer Ausrichtung für DE und EU.
 
-**Version:** 2.5.21
+**Version:** 2.5.22
 
 ⚠️ Bitte vor jedem Update eine Sicherung von Shop und Datenbank machen. Neue Versionen am besten zuerst in einem Test-Shop ausprobieren.
 
@@ -76,12 +76,12 @@ Mehr dazu: [`docs/ICON-LEISTE.md`](docs/ICON-LEISTE.md).
 
 Das Plugin ist die bequeme Einstellungsseite für das Theme. Das Theme läuft auch ohne Plugin, dann stellst du alles wie bisher im Customizer ein.
 
-Die Seite des Plugins findest du im WordPress-Menü **MGD Tools**, **MichaThemeV5**. Dort gibt es drei Reiter. Updates, Weitere Plugins und „Installation melden“ stehen gemeinsam für alle MGD-Plugins unter **MGD Tools**:
+Die Seite des Plugins findest du im WordPress-Menü **MGD Tools**, **MichaThemeV5**. Dort gibt es drei Reiter. Updates, Weitere Plugins und „Automatische Updates“ stehen gemeinsam für alle MGD-Plugins unter **MGD Tools**:
 
 1. **Einstellungen**: alle Optionen, gruppiert, mit Suche, Ansicht „Einfach“ oder „Experte“, Filter und Live-Hinweisen. Oben stehen die **Design-Presets** (Standard, Glas, Kompakt): ein Klick setzt mehrere Einstellungen. Vorher wird automatisch gesichert. Dazu kommen drei Layout-Einstellungen: **Kartenstil** (flach, mit Rahmen, mit Schatten), **Flächenstil** (einfarbig oder Glas) und **Inhaltsbreite** (schmal, normal, breit).
 2. **Eigene Farben** (Gruppe in den Einstellungen): 16 Farben, je für Hell und Dunkel einzeln. Leer heißt: Standard des Themes. Mit Colorpicker, einer Palette für 12 Farben (gilt für den ganzen Shop) und einer Vorschau. Die Warnung zeigt dir, wenn Text zu schwach zu lesen wäre (Text mindestens 4,5 zu 1, Rahmen und Fokus mindestens 3 zu 1). Gespeichert wird trotzdem.
 3. **Lizenzen** (eigener Reiter): Lizenzcode einfügen, Status sehen, Link zum Kauf. Ohne Code läuft alles in der Free-Version.
-4. **Info** (eigener Reiter: Versionen, Theme einrichten, Einstellungen wiederherstellen). Updates, Weitere Plugins und der Schalter „Installation melden“ stehen unter **MGD Tools**.
+4. **Info** (eigener Reiter: Versionen, Theme einrichten, Einstellungen wiederherstellen). Updates, Weitere Plugins und der Schalter „Automatische Updates“ stehen unter **MGD Tools**.
 
 Datenschutz: Für die Lizenzprüfung gehen nur Lizenzcode und Domain an https://theme.michael-gahn.de. Die Empfehlungen werden nur im Admin geladen. Besucher deines Shops sind nicht betroffen.
 
@@ -135,8 +135,8 @@ Kurz gesagt: Das **Plugin** MichaThemeV5 meldet sich höchstens einmal am Tag be
 **So schaltest du es ab:**
 
 1. Öffne im WordPress-Menü **MGD Tools**, dann **Übersicht und Updates**.
-2. Dort steht der Bereich **Installation melden**.
-3. Nimm den Haken bei „Installation bei Michael Gahn DESIGN melden“ weg.
+2. Dort steht der Bereich **Automatische Updates**.
+3. Nimm den Haken bei „Automatische Updates“ weg.
 4. Klicke auf **Speichern**.
 
 Seit Version 1.6.0 gibt es den Schalter nur noch an dieser Stelle. Unten in den Einstellungen steht er nicht mehr.

@@ -2,6 +2,10 @@
 
 Hier steht, was sich von Version zu Version geändert hat. Ältere Einträge bis 0.6.1 stammen aus der frühen Phase (Pre-Alpha).
 
+## [2.5.22] - 2026-12-30
+
+- Baukasten 1.37.0: Updates kommen jetzt direkt von theme.michael-gahn.de. Automatische Updates sind aus, bis du sie mit deinem Konto einschaltest. Von Hand aktualisieren geht immer ohne Konto.
+
 ## [2.5.21] - 2026-12-25
 
 - Baukasten 1.34.0: Updates tragen jetzt ein digitales Wasserzeichen, damit Originaldateien erkennbar bleiben. Theme und Plugin stehen unter GPL-2.0-or-later. Dein Shop läuft wie bisher ohne Konto weiter.

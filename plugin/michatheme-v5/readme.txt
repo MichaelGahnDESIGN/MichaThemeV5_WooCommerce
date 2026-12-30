@@ -3,7 +3,7 @@ Contributors: michaelgahndesign
 Requires at least: 6.4
 Tested up to: 7.1
 Requires PHP: 8.1
-Stable tag: 2.5.21
+Stable tag: 2.5.22
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -121,12 +121,12 @@ Datenschutz: Zur Lizenzprüfung gehen nur Lizenzcode und Domain an https://theme
 * Lizenzprüfung: Plugin-Lizenzen schalten keine Themes mehr frei.
 
 = 2.1.1 =
-* Gemeinsame Verwaltung unter MGD Tools: Einstellungen, Lizenzen und Info als Reiter, Updates, Weitere Plugins und der Schalter „Installation melden“ gemeinsam mit den anderen MGD-Plugins.
+* Gemeinsame Verwaltung unter MGD Tools: Einstellungen, Lizenzen und Info als Reiter, Updates, Weitere Plugins und der Schalter „Automatische Updates“ gemeinsam mit den anderen MGD-Plugins.
 * Einheitlicher Plugin-Kopf und Icons.
 
 = 1.6.0 =
-* Neu: Menüpunkt „Updates und Weitere Plugins“ (Info, Updates, Weitere Plugins, Installation melden) über den gemeinsamen Baukasten.
-* Der Schalter „Installation melden“ steht jetzt nur noch dort, nicht mehr unten in den Einstellungen. Zustand und Installations-ID bleiben.
+* Neu: Menüpunkt „Updates und Weitere Plugins“ (Info, Automatische Updates, Weitere Plugins) über den gemeinsamen Baukasten.
+* Der Schalter „Automatische Updates“ steht jetzt nur noch dort, nicht mehr unten in den Einstellungen. Zustand und Installations-ID bleiben.
 * Update-Prüfung und Aktiv-Meldung laufen über den Baukasten. Prüfsumme, Größe und Pfade werden weiter geprüft, automatische Updates bleiben aus.
 * Beim Löschen des Plugins wird die Installation abgemeldet.
 * Einstellungen, Farben und Lizenzcode bleiben erhalten. Vor dem Update bitte eine Sicherung machen.
@@ -135,7 +135,7 @@ Datenschutz: Zur Lizenzprüfung gehen nur Lizenzcode und Domain an https://theme
 * Favicon: Ab Werk zeigt der Shop das Michael-Gahn-DESIGN-Logo. Eigenes Icon unter Design > Customizer > Website-Identität > Website-Icon. Ohne eigenes Icon erscheint wieder das Logo.
 
 = 1.5.0 =
-* Neu: Aktiv-Meldung. Das Plugin meldet sich höchstens einmal am Tag bei theme.michael-gahn.de (Plugin, Version, Shopsystem, Domain, zufällige ID). Nur im Admin.
+* Neu: Aktiv-Meldung. Automatische Updates sind ab Werk aus. Schaltest du sie ein, meldet sich das Plugin höchstens einmal am Tag bei theme.michael-gahn.de (Plugin, Version, Shopsystem, Domain, zufällige ID). Nur im Admin.
 * Neu: Schalter unter MichaThemeV5, Einstellungen, Kasten „Datenschutz: Aktiv-Meldung“. Ab Werk an, jederzeit abschaltbar. Das Plugin funktioniert dann genauso weiter.
 * Update-Prüfung höchstens einmal am Tag über die Aktiv-Meldung, sonst wie bisher über die feste Datei. Alle Sicherheitsprüfungen bleiben gleich.
 * Beim Löschen des Plugins werden auch die Daten der Aktiv-Meldung entfernt.

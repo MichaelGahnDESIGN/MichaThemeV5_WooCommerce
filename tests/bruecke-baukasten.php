@@ -112,7 +112,7 @@ check(count($GLOBALS['activation']) >= 2, 'Aktivierungs-Hooks (Hinweis + Uninsta
 // 3. Genau ein Schalter, Lizenz aus
 $dash = Setup::dashboard($PRODUCT, 'woocommerce', '1.6.0', 'MichaThemeV5', $u, null, false, '');
 $html = $dash->html('2026-11-24');
-check(substr_count($html, 'Installation bei Michael Gahn DESIGN melden') === 1 && substr_count($html, '<input type="checkbox"') === 1, 'Im Dashboard genau ein Schalter Installation melden');
+check(substr_count($html, '> Automatische Updates</label>') === 1 && substr_count($html, '<input type="checkbox"') === 1 && !str_contains($html, 'Installation bei Michael Gahn DESIGN melden'), 'Im Dashboard genau ein Schalter Automatische Updates');
 check(!str_contains($html, 'mgd-kit-h-license') && !str_contains($html, 'Lizenzschlüssel'), 'Dashboard ohne Lizenz-Bereich');
 check(!isset($GLOBALS['hooks']['admin_menu']), 'Dashboard legt mit parent leer keinen eigenen Kit-Menüpunkt an');
 $GLOBALS['can'] = false;

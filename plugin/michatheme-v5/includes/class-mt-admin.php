@@ -250,8 +250,8 @@ final class MT_Admin
         self::back('license', 'lic_format');
     }
 
-    // Updates und Weitere Plugins = Dashboard vom Baukasten (Info, Updates, Weitere Plugins, Installation melden, Lizenz bleibt aus)
-    // der einzige Schalter "Installation melden" steckt hier, der alte Kasten unter den Einstellungen ist weg
+    // Updates und Weitere Plugins = Dashboard vom Baukasten (Info, Automatische Updates, Weitere Plugins, Lizenz bleibt aus)
+    // der einzige Schalter "Automatische Updates" steckt hier, der alte Kasten unter den Einstellungen ist weg
 
     public static function page_updates(): void
     {
