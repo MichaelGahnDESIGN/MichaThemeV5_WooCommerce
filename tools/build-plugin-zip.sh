@@ -18,6 +18,8 @@ git archive "$REF:plugin/michatheme-v5" | tar -x -C "$TMP/pkg/michatheme-v5"
 mkdir -p "$TMP/pkg/michatheme-v5/theme/michatheme-v5"
 git archive "$REF" | tar -x -C "$TMP/pkg/michatheme-v5/theme/michatheme-v5"
 cp "$TMP/pkg/michatheme-v5/theme/michatheme-v5/CHANGELOG.md" "$TMP/pkg/michatheme-v5/CHANGELOG.md"
+# Lizenz auch direkt in den Plugin-Ordner (GPL verlangt das, der Baukasten liest sie dort)
+cp "$TMP/pkg/michatheme-v5/theme/michatheme-v5/"{LICENSE,MGD-HINWEISE.md} "$TMP/pkg/michatheme-v5/"
 php "$ROOT/tools/make-integrity.php" "$TMP/pkg/michatheme-v5/theme/michatheme-v5" "$VER"
 ZIP="$OUT/michatheme-v5-plugin-$VER.zip"
 rm -f "$ZIP"

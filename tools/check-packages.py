@@ -16,6 +16,7 @@ for kind, name, root in [('plugin', f'michatheme-v5-plugin-{version}.zip', 'mich
         theme = root + ('theme/michatheme-v5/' if kind == 'plugin' else '')
         assert re.search(r'^Version:\s*' + re.escape(version) + r'\s*$', files[theme + 'style.css'].decode(), re.M)
         assert theme + 'functions.php' in files
+        assert b'GPL-2.0-or-later' in files[root + 'LICENSE']
         if kind == 'plugin':
             assert re.search(r'^\s*\* Version:\s*' + re.escape(version) + r'\s*$', files[root + 'michatheme-v5.php'].decode(), re.M)
             manifest = json.loads(files[theme + 'build-integrity.json'])

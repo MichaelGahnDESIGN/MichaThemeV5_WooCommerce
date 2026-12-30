@@ -2,5 +2,7 @@
 plugin/ export-ignore
 tools/ export-ignore
 .gitattributes export-ignore
+.gitleaksignore export-ignore
+.push-preflight-allow export-ignore
 .github/ export-ignore
 tests/ export-ignore
